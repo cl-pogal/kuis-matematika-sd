@@ -196,5 +196,60 @@
     "hint": "Gunakan sistem Powers of 3 (Balanced Ternary). Karena kamu bisa meletakkan beban di sisi benda (berarti mengurangi) atau di sisi seberang (berarti menambah), setiap anak timbangan memiliki 3 status: kiri (+), kanan (−), atau di luar (0). Deret yang tepat adalah 1, 3, 9, 27.",
     "answer": "a) Berat anak timbangan: 1 g, 3 g, 9 g, dan 27 g.\nb) 14 g: 27 = Benda + 9 + 3 + 1. 34 g: 27 + 9 + 1 = Benda + 3.",
     "solution": "a) Berat anak timbangan: 1 g, 3 g, 9 g, dan 27 g.\n\nb) Cara mengukur (benda di sisi kiri):\n• 14 gram: letakkan 27 g di kanan. Letakkan 9 g, 3 g, dan 1 g di kiri (bersama benda). Persamaan: 27 = Benda + 9 + 3 + 1 → Benda = 27 − 13 = 14.\n• 34 gram: letakkan 27 g, 9 g, dan 1 g di kanan. Letakkan 3 g di kiri. Persamaan: 27 + 9 + 1 = Benda + 3 → 37 = Benda + 3 → Benda = 34."
+  },
+  {
+    "id": "o019",
+    "type": "essay",
+    "topic": "Aturan Keterbagian",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Perhatikan bilangan 6-digit 4A7,2B6 (A dan B adalah digit 0-9).\na) Temukan tiga pasangan berbeda (A, B) yang membuat bilangan tersebut habis dibagi 12.\nb) Jelaskan strategi memecah aturan keterbagian yang kamu gunakan (tanpa pembagian bersusun)!\nc) Tantangan: Berapa total pasangan (A, B) yang memenuhi syarat? Tunjukkan cara menghitungnya secara sistematis!",
+    "hint": "Jangan gunakan aturan \"habis dibagi 2 dan 6\", karena itu tumpang tindih. Pecahlah angka 12 menjadi dua faktor koprima (saling asing): 3 dan 4.\n1. Aturan bagi 4: Dua digit terakhir (B6) harus habis dibagi 4. Cari kemungkinan B.\n2. Aturan bagi 3: Jumlah semua digit (19 + A + B) harus habis dibagi 3. Cari kemungkinan A berdasarkan B yang sudah ditemukan.",
+    "answer": "a) Contoh 3 pasangan: (1, 1), (2, 3), (0, 5).\nb) Pecah 12 menjadi faktor koprima 3 dan 4.\nc) 16 pasangan.",
+    "solution": "a) Contoh 3 pasangan: (1, 1), (2, 3), (0, 5).\n\nb) Strategi: memecah 12 menjadi faktor koprima 3 dan 4.\n\nc) Langkah sistematis:\n• Syarat bagi 4: B6 harus kelipatan 4. Maka B ∈ {1, 3, 5, 7, 9}. (5 pilihan)\n• Syarat bagi 3: 19 + A + B harus kelipatan 3.\n   - Jika B = 1 → 20 + A (butuh A ∈ {1, 4, 7}) → 3 pilihan\n   - Jika B = 3 → 22 + A (butuh A ∈ {2, 5, 8}) → 3 pilihan\n   - Jika B = 5 → 24 + A (butuh A ∈ {0, 3, 6, 9}) → 4 pilihan\n   - Jika B = 7 → 26 + A (butuh A ∈ {1, 4, 7}) → 3 pilihan\n   - Jika B = 9 → 28 + A (butuh A ∈ {2, 5, 8}) → 3 pilihan\n• Total pasangan: 3 + 3 + 4 + 3 + 3 = 16 pasangan."
+  },
+  {
+    "id": "o020",
+    "type": "essay",
+    "topic": "Geometri & Sudut",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "a) Gambarkan/deskripsikan sebuah segi lima (pentagon) yang kelima sudut dalamnya adalah bilangan bulat berbeda. Jelaskan bagaimana kamu tahu jumlahnya benar!\nb) Dapatkah kamu merancang segi lima yang memiliki tiga sudut siku-siku (90°)? Jika bisa, berikan set kelima sudutnya!",
+    "hint": "Gunakan strategi Triangulasi. Segi lima bisa dipotong dari satu titik sudut menjadi 3 segitiga. Jadi total sudutnya 3 × 180° = 540°.\nUntuk (a), mulai dari segilima beraturan (108° semua), lalu naik-turunkan angkanya (misal: 108 − 8 = 100, 108 + 8 = 116).\nUntuk (b), jika 3 sudut 90° (total 270°), sisa 2 sudut harus berjumlah 270°.",
+    "answer": "a) Total sudut = 540°. Contoh 5 sudut berbeda: 100°, 105°, 108°, 112°, 115°.\nb) Bisa: 90°, 90°, 90°, 135°, 135°.",
+    "solution": "a) Total sudut = 540°. Contoh 5 sudut berbeda: 100°, 105°, 108°, 112°, 115° (didapat dari menaik-turunkan rata-rata 108°). Jumlahnya 100 + 105 + 108 + 112 + 115 = 540°.\n\nb) Bisa. Tiga sudut 90° (total 270°). Sisa 540 − 270 = 270°. Bagi dua sama besar menjadi 135° dan 135°.\nSet sudut: 90°, 90°, 90°, 135°, 135°. (Bentuknya seperti rumah atau persegi yang dipotong ujungnya.)"
+  },
+  {
+    "id": "o021",
+    "type": "essay",
+    "topic": "Kecepatan, Jarak & Waktu",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Jarak Bandung-Jakarta 150 km. Rani naik kereta dengan kecepatan konstan. Dedi naik mobil, beristirahat 30 menit di jalan, namun mereka tiba di Jakarta pada waktu yang sama.\na) Buatlah skenario etape perjalanan Dedi (kecepatan & waktu) dan Rani sehingga mereka tiba bersamaan!\nb) Hitung kecepatan rata-rata Dedi secara keseluruhan dan bandingkan dengan Rani!",
+    "hint": "Kecepatan rata-rata adalah Total Jarak ÷ Total Waktu (termasuk istirahat).\nMisalkan Rani butuh waktu 2 jam (kecepatan 75 km/jam). Maka Dedi juga butuh total 2 jam. Karena Dedi istirahat 30 menit, waktu nyetirnya hanya 1,5 jam. Bagi 150 km menjadi 2 etape untuk Dedi.",
+    "answer": "Contoh jawaban (ada banyak skenario benar lain):\na) Rani: 75 km/jam selama 2 jam. Dedi: etape 1 = 120 km dalam 1 jam (120 km/jam), istirahat 30 menit, etape 2 = 30 km dalam 0,5 jam (60 km/jam).\nb) Kecepatan rata-rata Dedi = 150 ÷ 2 = 75 km/jam, sama persis dengan Rani.",
+    "solution": "a) Skenario:\n• Rani (kereta): konstan 75 km/jam. Waktu tempuh 2 jam (120 menit).\n• Dedi (mobil): total waktu 2 jam.\n   - Etape 1 (tol): 120 km dalam 1 jam (120 km/jam).\n   - Istirahat: 30 menit (0,5 jam).\n   - Etape 2 (kota): 30 km dalam 0,5 jam (60 km/jam).\n\nb) Kecepatan rata-rata Dedi = Total Jarak ÷ Total Waktu = 150 ÷ 2 = 75 km/jam.\nPerbandingan: kecepatan rata-rata Dedi sama persis dengan Rani (75 km/jam). Meskipun Dedi sempat berhenti dan kecepatannya berubah-ubah, rata-ratanya ekuivalen karena waktu tempuhnya sama."
+  },
+  {
+    "id": "o022",
+    "type": "essay",
+    "topic": "Sudut Jam & Geometri",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "a) Temukan dua waktu di mana jarum jam dan menit membentuk sudut tepat 90° dan bukan pada angka jam bulat (contoh: bukan 03.00). Tunjukkan perhitunganmu!\nb) Tantangan: Antara pukul 12.00 siang dan 12.00 malam, berapa kali kedua jarum membentuk sudut 90°? Jelaskan!",
+    "hint": "Gunakan Kecepatan Relatif. Jarum menit bergerak 6°/menit, jarum jam 0,5°/menit. Selisih kecepatan = 5,5°/menit. Untuk membentuk 90°, bagi 90° dengan 5,5°. Untuk mencari waktu setelah jam 1, tambahkan sudut awal 30° (karena jarum jam sudah di angka 1).",
+    "answer": "a) Contoh dua waktu (ada jawaban benar lain): pukul 12:16 4/11 (≈ 12:16) dan pukul 01:21 9/11 (≈ 01:22).\nb) 22 kali.",
+    "solution": "a) Dua contoh waktu:\n• Pukul 12:16 4/11 (≈ 12:16). Setelah 12:00, jarum menit mengejar dari 0°. 90 ÷ 5,5 = 16 4/11 menit ≈ 16 menit.\n  Cek: pada menit ke-16, jarum menit di 16 × 6° = 96° dan jarum jam di 16 × 0,5° = 8°. Selisih 96 − 8 = 88° (mendekati 90°; tepat 90° pada menit 16 4/11).\n• Pukul 01:21 9/11 (≈ 01:22). Pada 01:00 jarum jam sudah di 30° dan jarum menit di 0°. Agar jarum menit mendahului jarum jam sejauh 90°, selisihnya harus bertambah 30° + 90° = 120°. 120 ÷ 5,5 = 21 9/11 menit ≈ 22 menit.\n\nb) Dalam 12 jam, jarum menit menyusul jarum jam sebanyak 11 kali. Di setiap putaran, sudut 90° terbentuk 2 kali (saat menjauh dan saat mendekat). Jadi, 11 × 2 = 22 kali."
+  },
+  {
+    "id": "o023",
+    "type": "essay",
+    "topic": "Keterbagian & Teka-teki Bilangan",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Bilangan misteri < 200. Jika dibagi 3 sisa 2. Jika dibagi 4 sisa 3.\na) Temukan semua kemungkinan bilangan yang memenuhi kedua syarat tersebut!\nb) Tambahkan satu petunjuk sisa ketiga (misal dibagi 5 atau 7) sehingga hanya tersisa tepat satu bilangan misteri. Sebutkan bilangan tersebut!",
+    "hint": "Gunakan trik \"One Less Than a Multiple\" (Kurang Satu dari Kelipatan). Karena sisa selalu kurang 1 dari pembaginya (3 − 1 = 2, 4 − 1 = 3), maka jika bilangan ditambah 1, ia akan habis dibagi 3 dan 4. Kelipatan persekutuan terkecil (KPK) dari 3 dan 4 adalah 12. Jadi bilangannya adalah kelipatan 12 dikurangi 1.",
+    "answer": "a) Bilangan berbentuk 12k − 1: 11, 23, 35, 47, 59, 71, 83, 95, 107, 119, 131, 143, 155, 167, 179, 191 (total 16 bilangan).\nb) Contoh (ada jawaban benar lain): petunjuk \"jika dibagi 11 sisa 5\" menyisakan hanya 71. Atau petunjuk \"jika dibagi 5 sisa 2\" (sisa 47, 107, 167) ditambah \"jika dibagi 7 sisa 2\" menyisakan hanya 107.",
+    "solution": "a) Bilangan berbentuk 12k − 1:\n11, 23, 35, 47, 59, 71, 83, 95, 107, 119, 131, 143, 155, 167, 179, 191. (Total 16 bilangan.)\n\nb) Contoh petunjuk tambahan: \"Jika dibagi 5, sisanya 2\". (Artinya angka berakhiran 2 atau 7.) Dari daftar (a), yang berakhiran 2 atau 7 adalah: 47, 107, 167. (Masih ada 3.)\nUntuk menyisakan tepat 1 bilangan, tambahkan petunjuk lagi, misalnya \"jika dibagi 7, sisanya 2\": 47 bersisa 5, 107 bersisa 2, 167 bersisa 6. Jadi bilangan misterinya adalah 107.\n\nAlternatif dengan satu petunjuk saja: \"Jika dibagi 11, sisanya 5\". Hanya 71 yang memenuhi (71 = 6 × 11 + 5; bilangan berikutnya yang memenuhi, 203, sudah lebih dari 200). Jadi bilangan misterinya adalah 71."
   }
 ]
