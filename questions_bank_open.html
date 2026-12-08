@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open-Ended Question Bank Manager</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f4ff;
+      min-height: 100vh;
+    }
+
+    /* ── Password Gate ── */
+    #pw-gate {
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg, #1a237e, #3949ab);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #pw-gate.hidden { display: none; }
+
+    .pw-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 40px 44px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 16px 56px rgba(0,0,0,.25);
+      animation: pwSlideIn .3s ease;
+    }
+    @keyframes pwSlideIn {
+      from { transform: translateY(-24px); opacity: 0; }
+      to   { transform: translateY(0);     opacity: 1; }
+    }
+    .pw-icon { font-size: 2.8rem; margin-bottom: 12px; }
+    .pw-card h2 { font-size: 1.3rem; color: #1a237e; margin-bottom: 6px; }
+    .pw-card p  { font-size: .88rem; color: #777; margin-bottom: 28px; }
+
+    .pw-input-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .pw-input-wrap input[type="password"],
+    .pw-input-wrap input[type="text"] {
+      width: 100%;
+      padding: 12px 44px 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color .2s;
+      color: #333;
+    }
+    .pw-input-wrap input:focus { border-color: #3949ab; }
+    .pw-input-wrap input.error { border-color: #c62828; }
+    .pw-toggle {
+      position: absolute;
+      right: 12px; top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: #aaa;
+      padding: 2px;
+      line-height: 1;
+    }
+    .pw-toggle:hover { color: #555; }
+
+    .pw-error {
+      font-size: .82rem;
+      color: #c62828;
+      min-height: 18px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    #pw-submit {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #3949ab, #5c6bc0);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(57,73,171,.35);
+      transition: box-shadow .2s, transform .1s;
+    }
+    #pw-submit:hover  { box-shadow: 0 6px 20px rgba(57,73,171,.45); }
+    #pw-submit:active { transform: scale(.98); }
+
+    .pw-shake {
+      animation: pwShake .4s ease;
+    }
+    @keyframes pwShake {
+      0%,100% { transform: translateX(0); }
+      20%      { transform: translateX(-8px); }
+      40%      { transform: translateX(8px); }
+      60%      { transform: translateX(-6px); }
+      80%      { transform: translateX(6px); }
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #1a237e, #3949ab);
+      color: #fff;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(26,35,126,.3);
+    }
+    header h1 { font-size: 1.4rem; }
+    header .subtitle { font-size: .85rem; opacity: .8; margin-top: 2px; }
+    header .header-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ── Layout ── */
+    .main-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    /* ── Toolbar ── */
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .toolbar input[type="text"],
+    .toolbar select {
+      padding: 9px 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .2s;
+      background: #fff;
+    }
+    .toolbar input[type="text"]:focus,
+    .toolbar select:focus { border-color: #3949ab; }
+    .toolbar input[type="text"] { min-width: 220px; flex: 1; }
+    .stats-chip {
+      margin-left: auto;
+      background: #e8eaf6;
+      color: #3949ab;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: .85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ── Pagination ── */
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding: 4px 2px;
+    }
+    .page-size-group { display: flex; align-items: center; gap: 8px; }
+    .page-size-group label {
+      font-size: .8rem;
+      font-weight: 600;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .page-size-group select {
+      padding: 7px 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: .88rem;
+      background: #fff;
+      color: #333;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .page-size-group select:focus { border-color: #3949ab; }
+    .page-info { font-size: .85rem; color: #777; }
+    .page-controls {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .page-current {
+      font-size: .85rem;
+      font-weight: 600;
+      color: #3949ab;
+      padding: 0 8px;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn:disabled:hover { background: transparent; }
+
+    /* ── Table ── */
+    .table-wrap {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+      background: #3949ab;
+      color: #fff;
+      padding: 13px 16px;
+      text-align: left;
+      font-size: .85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    thead th:last-child { text-align: center; }
+    tbody tr { border-bottom: 1px solid #f0f0f0; transition: background .15s; }
+    tbody tr:hover { background: #f5f6ff; }
+    tbody tr:last-child { border-bottom: none; }
+    td {
+      padding: 12px 16px;
+      font-size: .9rem;
+      color: #333;
+      vertical-align: top;
+    }
+    .td-id    { color: #aaa; font-size: .78rem; white-space: nowrap; }
+    .td-text  { max-width: 280px; line-height: 1.4; }
+    .td-text-id { margin-top: 6px; font-size: .82rem; color: #5c6bc0; font-style: italic; line-height: 1.35; }
+    .td-answer{ font-weight: 600; color: #2e7d32; }
+    .td-extra { margin-top: 6px; font-size: .75rem; font-weight: 600; color: #888; }
+    .td-actions { text-align: center; white-space: nowrap; }
+
+    .badge {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+    .badge-essay { background: #e8eaf6; color: #3949ab; }
+    .badge-sa    { background: #e8f5e9; color: #2e7d32; }
+    .badge-topic { background: #fce4ec; color: #880e4f; font-size: .68rem; }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: #aaa;
+    }
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: 12px; }
+
+    /* ── Buttons ── */
+    .btn {
+      padding: 9px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .1s, box-shadow .15s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: #3949ab; color: #fff; }
+    .btn-primary:hover { background: #303f9f; }
+    .btn-success { background: #2e7d32; color: #fff; }
+    .btn-success:hover { background: #1b5e20; }
+    .btn-warning { background: #f57f17; color: #fff; }
+    .btn-warning:hover { background: #e65100; }
+    .btn-danger  { background: #c62828; color: #fff; }
+    .btn-danger:hover  { background: #b71c1c; }
+    .btn-outline { background: transparent; border: 2px solid #3949ab; color: #3949ab; }
+    .btn-outline:hover { background: #e8eaf6; }
+    .btn-info { background: #0277bd; color: #fff; }
+    .btn-info:hover { background: #01579b; }
+    .btn-sm { padding: 5px 12px; font-size: .8rem; }
+    .btn-white { background: rgba(255,255,255,.15); color: #fff; border: 2px solid rgba(255,255,255,.5); }
+    .btn-white:hover { background: rgba(255,255,255,.25); }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.45);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px 36px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 48px rgba(0,0,0,.2);
+      animation: slideIn .2s ease;
+    }
+    @keyframes slideIn { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .modal h2 { font-size: 1.2rem; color: #1a237e; margin-bottom: 24px; }
+
+    /* ── SVG viewer ── */
+    .svg-modal { max-width: 640px; }
+    .svg-preview {
+      background: #f8f9ff;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 16px;
+      overflow: auto;
+      text-align: center;
+    }
+    .svg-preview svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+    .svg-preview .no-svg { color: #aaa; padding: 32px 0; font-size: .9rem; }
+
+    /* ── SVG editor field ── */
+    #f-svg { font-family: 'Consolas','Courier New',monospace; font-size: .82rem; min-height: 110px; white-space: pre; }
+    .svg-edit-preview {
+      margin-top: 10px;
+      background: #f8f9ff;
+      border: 1.5px dashed #cfd6f5;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      overflow: auto;
+      max-height: 220px;
+    }
+    .svg-edit-preview svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+    .svg-edit-preview .hint { color: #aaa; font-size: .82rem; padding: 12px 0; }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: .82rem;
+      font-weight: 700;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 6px;
+    }
+    .form-group input[type="text"],
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: .95rem;
+      color: #333;
+      outline: none;
+      transition: border-color .2s;
+      font-family: inherit;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: #3949ab; }
+    .form-group textarea { min-height: 80px; resize: vertical; }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    /* ── Import/Export panel ── */
+    .io-panel {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+      padding: 24px 28px;
+      margin-top: 24px;
+    }
+    .io-panel h3 { font-size: 1rem; color: #1a237e; margin-bottom: 16px; }
+    .io-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .io-row input[type="file"] { display: none; }
+
+    /* ── Toast ── */
+    #toast {
+      position: fixed;
+      bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1a237e;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: .9rem;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(0,0,0,.2);
+      transition: transform .3s ease;
+      z-index: 2000;
+      white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── Confirm dialog ── */
+    #confirm-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.45);
+      z-index: 1100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #confirm-overlay.open { display: flex; }
+    .confirm-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px 32px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 12px 48px rgba(0,0,0,.2);
+    }
+    .confirm-box p { color: #333; margin-bottom: 22px; line-height: 1.5; }
+    .confirm-btns { display: flex; gap: 12px; justify-content: center; }
+
+    @media (max-width: 600px) {
+      header { padding: 16px 16px; }
+      .main-wrap { padding: 16px 12px; }
+      .modal { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════ PASSWORD GATE ════════ -->
+<div id="pw-gate">
+  <div class="pw-card">
+    <div class="pw-icon">🔐</div>
+    <h2>Open-Ended Question Bank Manager</h2>
+    <p>This area is password protected.<br>Enter the password to continue.</p>
+    <div class="pw-input-wrap">
+      <input type="password" id="pw-input" placeholder="Enter password"
+             onkeydown="if(event.key==='Enter') checkPassword()" autocomplete="off" />
+      <button class="pw-toggle" onclick="togglePwVisibility()" title="Show/hide password" id="pw-eye">👁</button>
+    </div>
+    <div class="pw-error" id="pw-error"></div>
+    <button id="pw-submit" onclick="checkPassword()">Unlock</button>
+  </div>
+</div>
+
+<!-- ════════ HEADER ════════ -->
+<header>
+  <div>
+    <h1>📚 Math Open · Question Bank Manager</h1>
+    <div class="subtitle">Add, edit, and manage fill-in and essay questions</div>
+  </div>
+  <div class="header-btns">
+    <a href="math_open.html" class="btn btn-white">▶ Go to Math Open</a>
+    <button class="btn btn-white" onclick="saveToFile()">💾 Save</button>
+  </div>
+</header>
+
+<!-- ════════ MAIN ════════ -->
+<div class="main-wrap">
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <input type="text" id="search-input" placeholder="🔍 Search questions…" oninput="onFilterChange()" />
+    <select id="filter-type" onchange="onFilterChange()">
+      <option value="all">All Types</option>
+      <option value="sa">Isian (Fill-in)</option>
+      <option value="essay">Uraian (Essay)</option>
+    </select>
+    <select id="filter-topic" onchange="onFilterChange()">
+      <option value="all">All Topics</option>
+    </select>
+    <select id="filter-competition" onchange="onFilterChange()">
+      <option value="all">All Competitions</option>
+    </select>
+    <select id="filter-grade" onchange="onFilterChange()">
+      <option value="all">All Grades</option>
+    </select>
+    <button class="btn btn-primary" onclick="openAddModal()">+ Add Question</button>
+    <div class="stats-chip" id="stats-chip">0 questions</div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>Topic</th>
+          <th>Competition</th>
+          <th>Grade</th>
+          <th>Question</th>
+          <th>Answer</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="question-tbody"></tbody>
+    </table>
+    <div class="empty-state" id="empty-state" style="display:none">
+      <div class="icon">📭</div>
+      No questions found. Try a different filter or add a new question.
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination" id="pagination">
+    <div class="page-size-group">
+      <label for="page-size">Per page</label>
+      <select id="page-size" onchange="onPageSizeChange()">
+        <option value="10">10</option>
+        <option value="25" selected>25</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+      </select>
+    </div>
+    <div class="page-info" id="page-info">—</div>
+    <div class="page-controls">
+      <button class="btn btn-outline btn-sm" id="page-first" onclick="gotoPage(1)" title="First page">« First</button>
+      <button class="btn btn-outline btn-sm" id="page-prev" onclick="gotoPage(currentPage - 1)" title="Previous page">‹ Prev</button>
+      <span class="page-current" id="page-current">Page 1 of 1</span>
+      <button class="btn btn-outline btn-sm" id="page-next" onclick="gotoPage(currentPage + 1)" title="Next page">Next ›</button>
+      <button class="btn btn-outline btn-sm" id="page-last" onclick="gotoPage(totalPages)" title="Last page">Last »</button>
+    </div>
+  </div>
+
+  <!-- Import / Export -->
+  <div class="io-panel">
+    <h3>📂 Import / Export</h3>
+    <div class="io-row">
+      <label class="btn btn-outline" for="import-file">⬆ Import JSON</label>
+      <input type="file" id="import-file" accept=".json" onchange="importJSON(event)" />
+      <button class="btn btn-info" onclick="confirmReloadFromFile()">🔄 Reload from questions_open.json</button>
+      <button class="btn btn-outline" onclick="unlinkFile()">🔗 Unlink File</button>
+      <button class="btn btn-danger" onclick="confirmClearAll()">🗑 Clear All</button>
+    </div>
+    <p style="margin-top:12px;font-size:.82rem;color:#888;">
+      <strong>💾 Save</strong> (in the header) writes changes straight back to <strong>questions_open.json</strong>.
+      The <em>first</em> save asks you to pick the file once (a browser security requirement, Chrome/Edge over
+      <code>http://localhost</code> or HTTPS); every save after that is silent — no picker, no download.
+      <strong>Reload</strong> reads back from that same linked file, and <strong>Unlink File</strong> forgets it so you
+      can pick a different one. On browsers without direct-save support, <strong>Save</strong> downloads a copy of
+      <strong>questions_open.json</strong> instead. Use <strong>Import JSON</strong> to replace the current bank from a file you choose.
+    </p>
+  </div>
+
+</div>
+
+<!-- ════════ ADD / EDIT MODAL ════════ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h2 id="modal-title">Add Question</h2>
+
+    <div class="form-group">
+      <label>Question Type</label>
+      <select id="f-type">
+        <option value="sa">Isian (Fill-in)</option>
+        <option value="essay">Uraian (Essay)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Topic</label>
+      <input type="text" id="f-topic" placeholder="e.g. Algebra, Geometry…" list="topic-suggestions" />
+      <datalist id="topic-suggestions"></datalist>
+    </div>
+
+    <div class="form-group">
+      <label>Competition</label>
+      <input type="text" id="f-competition" placeholder="e.g. SMC, OSN…" list="competition-suggestions" />
+      <datalist id="competition-suggestions"></datalist>
+    </div>
+
+    <div class="form-group">
+      <label>Grade</label>
+      <input type="text" id="f-grade" placeholder="e.g. 5, elementary…" list="grade-suggestions" />
+      <datalist id="grade-suggestions"></datalist>
+    </div>
+
+    <div class="form-group">
+      <label>Question Text (Bahasa Indonesia)</label>
+      <textarea id="f-text-id" placeholder="Masukkan soal dalam Bahasa Indonesia… (ditampilkan secara default)"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Question Text (English)</label>
+      <textarea id="f-text" placeholder="Optional English version (shown only when 'Indonesia + English' is chosen). At least one of the two texts is required."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>SVG Image (optional)</label>
+      <textarea id="f-svg" placeholder="Paste raw &lt;svg&gt;…&lt;/svg&gt; markup here… (opsional)" oninput="updateSvgEditPreview()"></textarea>
+      <div class="svg-edit-preview" id="svg-edit-preview">
+        <div class="hint">Live preview appears here when valid SVG is entered.</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Hint / Petunjuk (optional)</label>
+      <textarea id="f-hint" placeholder="Hidden by default; the student clicks to reveal it."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Answer / Jawaban</label>
+      <textarea id="f-answer" placeholder="Final answer shown when the student reveals the answer."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Solution / Pembahasan (optional)</label>
+      <textarea id="f-solution" placeholder="Step-by-step working, shown together with the answer."></textarea>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-success" onclick="saveQuestion()">Save Question</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ CONFIRM DIALOG ════════ -->
+<div id="confirm-overlay">
+  <div class="confirm-box">
+    <p id="confirm-msg">Are you sure?</p>
+    <div class="confirm-btns">
+      <button class="btn btn-outline" onclick="closeConfirm()">Cancel</button>
+      <button class="btn btn-danger" id="confirm-ok-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ SVG VIEWER MODAL ════════ -->
+<div class="modal-overlay" id="svg-overlay">
+  <div class="modal svg-modal">
+    <h2 id="svg-modal-title">Question Image</h2>
+    <div class="svg-preview" id="svg-preview"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeSvgModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TOAST ════════ -->
+<div id="toast"></div>
+
+<script>
+/* ══════════════════════════ PASSWORD GATE ══════════════════════════ */
+const CORRECT_PW = 'Senang2026';
+
+function checkPassword() {
+  const input = document.getElementById('pw-input');
+  const errEl = document.getElementById('pw-error');
+  if (input.value === CORRECT_PW) {
+    document.getElementById('pw-gate').classList.add('hidden');
+    errEl.textContent = '';
+    // Load bank after unlocking
+    loadFromStorage();
+    renderTable();
+    refreshFilters();
+    refreshSuggestions();
+  } else {
+    errEl.textContent = 'Incorrect password. Please try again.';
+    input.value = '';
+    input.classList.add('error');
+    document.querySelector('.pw-card').classList.add('pw-shake');
+    setTimeout(() => {
+      input.classList.remove('error');
+      document.querySelector('.pw-card').classList.remove('pw-shake');
+    }, 500);
+    input.focus();
+  }
+}
+
+function togglePwVisibility() {
+  const input = document.getElementById('pw-input');
+  const eye   = document.getElementById('pw-eye');
+  if (input.type === 'password') {
+    input.type = 'text';
+    eye.textContent = '🙈';
+  } else {
+    input.type = 'password';
+    eye.textContent = '👁';
+  }
+}
+
+// Focus password input on load
+window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('pw-input').focus();
+});
+
+/* ══════════════════════════ STATE ══════════════════════════ */
+let questions = [];
+let editingId = null;
+let confirmCallback = null;
+
+/* Pagination state */
+let currentPage = 1;
+let pageSize = 25;
+let totalPages = 1;
+
+/* ══════════════ FILE HANDLE PERSISTENCE (IndexedDB) ═════════
+   We store the questions_open.json FileSystemFileHandle so the user
+   only has to pick the file ONCE — ever. After that, saving and
+   reloading go straight to that handle with no picker. */
+const IDB_NAME = 'qbank-fs-open';
+const IDB_STORE = 'handles';
+const IDB_KEY = 'questionsFile';
+
+function idbOpen() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror   = () => reject(req.error);
+  });
+}
+
+async function idbSetHandle(handle) {
+  try {
+    const db = await idbOpen();
+    await new Promise((res, rej) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(handle, IDB_KEY);
+      tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+    });
+  } catch (e) { console.warn('Could not persist file handle:', e); }
+}
+
+async function idbGetHandle() {
+  try {
+    const db = await idbOpen();
+    return await new Promise((res, rej) => {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const r = tx.objectStore(IDB_STORE).get(IDB_KEY);
+      r.onsuccess = () => res(r.result || null);
+      r.onerror   = () => rej(r.error);
+    });
+  } catch (e) { return null; }
+}
+
+async function idbClearHandle() {
+  try {
+    const db = await idbOpen();
+    await new Promise((res, rej) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).delete(IDB_KEY);
+      tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+    });
+  } catch (e) { /* ignore */ }
+}
+
+/* ══════════════════════════ INIT ═══════════════════════════ */
+// Main init runs after password is confirmed (see checkPassword above).
+
+/* ══════════════════════ STORAGE ════════════════════════════ */
+// We keep a working copy in localStorage so changes persist in-session.
+// The user exports to update questions_open.json on disk.
+
+function loadFromStorage() {
+  const saved = localStorage.getItem('question_bank_open');
+  if (saved) {
+    try { questions = JSON.parse(saved); return; } catch(e) {}
+  }
+  // Try to fetch from questions_open.json as initial load
+  fetch('questions_open.json?_=' + Date.now())
+    .then(r => r.json())
+    .then(data => {
+      if (Array.isArray(data)) {
+        questions = data;
+        saveToStorage();
+        renderTable();
+        refreshFilters();
+        refreshSuggestions();
+      }
+    })
+    .catch(() => {
+      // No file yet — start empty
+      questions = [];
+    });
+}
+
+function saveToStorage() {
+  localStorage.setItem('question_bank_open', JSON.stringify(questions));
+}
+
+/* Reload straight from questions_open.json, discarding the localStorage working copy. */
+function confirmReloadFromFile() {
+  showConfirm(
+    'Reload from questions_open.json?\n\nThis discards any unsaved changes in this browser and replaces the bank with the contents of the file on disk.',
+    reloadFromFile
+  );
+}
+
+async function reloadFromFile() {
+  try {
+    let data;
+    // Prefer the linked handle (the exact file Save writes to) if available,
+    // so reload and save always use one and the same questions_open.json.
+    if (!fileHandle && supportsFSAccess()) fileHandle = await idbGetHandle();
+
+    if (fileHandle && await verifyWritePermission(fileHandle)) {
+      const file = await fileHandle.getFile();
+      data = JSON.parse(await file.text());
+    } else {
+      // No linked file — fall back to fetching the served copy.
+      const r = await fetch('questions_open.json?_=' + Date.now());
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      data = await r.json();
+    }
+
+    if (!Array.isArray(data)) throw new Error('questions_open.json must be a JSON array.');
+    questions = data;
+    currentPage = 1;
+    saveToStorage();      // sync working copy to the fresh file contents
+    renderTable();
+    refreshFilters();
+    refreshSuggestions();
+    showToast(`🔄 Reloaded ${data.length} questions from file.`);
+  } catch (err) {
+    showToast('⚠️ Could not load questions_open.json — open via a local server.');
+    console.error('Reload failed:', err);
+  }
+}
+
+/* ══════════════════════ FILTERING ══════════════════════════ */
+// Returns the questions that pass the current search + filter settings.
+function getFilteredQuestions() {
+  const search = document.getElementById('search-input').value.toLowerCase();
+  const fType  = document.getElementById('filter-type').value;
+  const fTopic = document.getElementById('filter-topic').value;
+  const fComp  = document.getElementById('filter-competition').value;
+  const fGrade = document.getElementById('filter-grade').value;
+
+  return questions.filter(q => {
+    const matchType  = fType  === 'all' || q.type        === fType;
+    const matchTopic = fTopic === 'all' || q.topic       === fTopic;
+    const matchComp  = fComp  === 'all' || q.competition === fComp;
+    const matchGrade = fGrade === 'all' || String(q.grade) === fGrade;
+    const matchSearch = !search
+      || (q.text || '').toLowerCase().includes(search)
+      || (q.text_id || '').toLowerCase().includes(search)
+      || (q.topic || '').toLowerCase().includes(search)
+      || (q.competition || '').toLowerCase().includes(search)
+      || (q.answer || '').toLowerCase().includes(search)
+      || (q.hint || '').toLowerCase().includes(search)
+      || (q.solution || '').toLowerCase().includes(search);
+    return matchType && matchTopic && matchComp && matchGrade && matchSearch;
+  });
+}
+
+// Called whenever a filter/search value changes — always reset to page 1.
+function onFilterChange() {
+  currentPage = 1;
+  renderTable();
+}
+
+function onPageSizeChange() {
+  pageSize = parseInt(document.getElementById('page-size').value, 10) || 25;
+  currentPage = 1;
+  renderTable();
+}
+
+function gotoPage(page) {
+  if (page < 1 || page > totalPages) return;
+  currentPage = page;
+  renderTable();
+}
+
+/* ══════════════════════ RENDER TABLE ═══════════════════════ */
+function renderTable() {
+  const filtered = getFilteredQuestions();
+  const total = filtered.length;
+
+  // Recompute pagination bounds.
+  totalPages = Math.max(1, Math.ceil(total / pageSize));
+  if (currentPage > totalPages) currentPage = totalPages;
+  if (currentPage < 1) currentPage = 1;
+
+  const startIdx = (currentPage - 1) * pageSize;
+  const endIdx   = Math.min(startIdx + pageSize, total);
+  const pageItems = filtered.slice(startIdx, endIdx);
+
+  const tbody = document.getElementById('question-tbody');
+  tbody.innerHTML = '';
+
+  document.getElementById('stats-chip').textContent =
+    `${total} / ${questions.length} questions`;
+
+  document.getElementById('empty-state').style.display =
+    total === 0 ? 'block' : 'none';
+
+  pageItems.forEach(q => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="td-id">${q.id}</td>
+      <td><span class="badge ${q.type === 'essay' ? 'badge-essay' : 'badge-sa'}">${q.type === 'essay' ? 'Uraian' : 'Isian'}</span></td>
+      <td><span class="badge badge-topic">${escHtml(q.topic || '—')}</span></td>
+      <td>${escHtml(q.competition || '—')}</td>
+      <td>${escHtml(q.grade != null && q.grade !== '' ? String(q.grade) : '—')}</td>
+      <td class="td-text">${escHtml(q.text_id || q.text || '')}${(q.text_id && q.text) ? `<div class="td-text-id">🇬🇧 ${escHtml(q.text)}</div>` : ''}</td>
+      <td class="td-answer">${escHtml(q.answer)}${(q.hint || q.solution) ? `<div class="td-extra">${q.hint ? '💡 hint' : ''}${q.hint && q.solution ? ' · ' : ''}${q.solution ? '📝 solution' : ''}</div>` : ''}</td>
+      <td class="td-actions">
+        ${q.svg ? `<button class="btn btn-info btn-sm" onclick="openSvgModal('${q.id}')" title="View image">🖼 Image</button>` : ''}
+        <button class="btn btn-warning btn-sm" onclick="openEditModal('${q.id}')">Edit</button>
+        <button class="btn btn-danger  btn-sm" onclick="confirmDelete('${q.id}')">Delete</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  updatePaginationUI(total, startIdx, endIdx);
+}
+
+/* ══════════════════════ PAGINATION UI ══════════════════════ */
+function updatePaginationUI(total, startIdx, endIdx) {
+  const info = total === 0
+    ? 'No results'
+    : `Showing ${startIdx + 1}–${endIdx} of ${total}`;
+  document.getElementById('page-info').textContent = info;
+  document.getElementById('page-current').textContent = `Page ${currentPage} of ${totalPages}`;
+
+  const atFirst = currentPage <= 1;
+  const atLast  = currentPage >= totalPages;
+  document.getElementById('page-first').disabled = atFirst;
+  document.getElementById('page-prev').disabled  = atFirst;
+  document.getElementById('page-next').disabled  = atLast;
+  document.getElementById('page-last').disabled  = atLast;
+}
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ══════════════════════ SVG VIEWER ═════════════════════════ */
+function openSvgModal(id) {
+  const q = questions.find(x => x.id === id);
+  if (!q || !q.svg) { showToast('No image for this question.'); return; }
+  document.getElementById('svg-modal-title').textContent = `Question Image — ${q.id}`;
+  // q.svg is trusted local content authored in the bank; render it directly.
+  document.getElementById('svg-preview').innerHTML = q.svg;
+  document.getElementById('svg-overlay').classList.add('open');
+}
+
+function closeSvgModal() {
+  document.getElementById('svg-overlay').classList.remove('open');
+  document.getElementById('svg-preview').innerHTML = '';
+}
+
+// Live preview inside the edit modal as the user types SVG markup.
+function updateSvgEditPreview() {
+  const raw = document.getElementById('f-svg').value.trim();
+  const box = document.getElementById('svg-edit-preview');
+  if (!raw) {
+    box.innerHTML = '<div class="hint">Live preview appears here when valid SVG is entered.</div>';
+    return;
+  }
+  if (/<svg[\s>]/i.test(raw)) {
+    box.innerHTML = raw;
+  } else {
+    box.innerHTML = '<div class="hint">Waiting for a valid &lt;svg&gt; tag…</div>';
+  }
+}
+
+/* ══════════════════════ FILTER / SUGGESTION HELPERS ════════ */
+// Populate a <select> with "All" + sorted distinct values, keeping current choice.
+function populateFilterSelect(selectId, allLabel, values) {
+  const sel = document.getElementById(selectId);
+  const cur = sel.value;
+  sel.innerHTML = '';
+  ['all', ...values].forEach(v => {
+    const opt = document.createElement('option');
+    opt.value = v;
+    opt.textContent = v === 'all' ? allLabel : v;
+    if (v === cur) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+function distinctValues(key) {
+  return [...new Set(
+    questions.map(q => q[key]).filter(v => v != null && v !== '').map(String)
+  )].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+}
+
+function refreshFilters() {
+  populateFilterSelect('filter-topic',       'All Topics',       distinctValues('topic'));
+  populateFilterSelect('filter-competition', 'All Competitions', distinctValues('competition'));
+  populateFilterSelect('filter-grade',       'All Grades',       distinctValues('grade'));
+}
+
+// Populate a <datalist> for a free-text field.
+function populateDatalist(datalistId, values) {
+  const dl = document.getElementById(datalistId);
+  dl.innerHTML = '';
+  values.forEach(v => {
+    const opt = document.createElement('option');
+    opt.value = v;
+    dl.appendChild(opt);
+  });
+}
+
+function refreshSuggestions() {
+  populateDatalist('topic-suggestions',       distinctValues('topic'));
+  populateDatalist('competition-suggestions', distinctValues('competition'));
+  populateDatalist('grade-suggestions',       distinctValues('grade'));
+}
+
+/* ══════════════════════ ADD MODAL ══════════════════════════ */
+function openAddModal() {
+  editingId = null;
+  document.getElementById('modal-title').textContent = 'Add Question';
+  document.getElementById('f-type').value        = 'sa';
+  document.getElementById('f-topic').value       = '';
+  document.getElementById('f-competition').value = '';
+  document.getElementById('f-grade').value       = '';
+  document.getElementById('f-text').value        = '';
+  document.getElementById('f-text-id').value     = '';
+  document.getElementById('f-svg').value          = '';
+  document.getElementById('f-hint').value         = '';
+  document.getElementById('f-answer').value       = '';
+  document.getElementById('f-solution').value     = '';
+  updateSvgEditPreview();
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function openEditModal(id) {
+  const q = questions.find(x => x.id === id);
+  if (!q) return;
+  editingId = id;
+  document.getElementById('modal-title').textContent = 'Edit Question';
+  document.getElementById('f-type').value        = q.type;
+  document.getElementById('f-topic').value       = q.topic || '';
+  document.getElementById('f-competition').value = q.competition || '';
+  document.getElementById('f-grade').value       = q.grade != null ? String(q.grade) : '';
+  document.getElementById('f-text').value        = q.text || '';
+  document.getElementById('f-text-id').value     = q.text_id || '';
+  document.getElementById('f-svg').value          = q.svg || '';
+  document.getElementById('f-hint').value         = q.hint || '';
+  document.getElementById('f-answer').value       = q.answer || '';
+  document.getElementById('f-solution').value     = q.solution || '';
+  updateSvgEditPreview();
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+/* ══════════════════════ SAVE QUESTION ══════════════════════ */
+function newQuestionId() {
+  let id;
+  do { id = 'o' + String(Date.now()).slice(-6) + Math.floor(Math.random() * 10); }
+  while (questions.some(q => q.id === id));
+  return id;
+}
+
+function saveQuestion() {
+  const type        = document.getElementById('f-type').value;
+  const topic       = document.getElementById('f-topic').value.trim();
+  const competition = document.getElementById('f-competition').value.trim();
+  const grade       = document.getElementById('f-grade').value.trim();
+  const text        = document.getElementById('f-text').value.trim();
+  const textId      = document.getElementById('f-text-id').value.trim();
+  const svg         = document.getElementById('f-svg').value.trim();
+  const hint        = document.getElementById('f-hint').value.trim();
+  const answer      = document.getElementById('f-answer').value.trim();
+  const solution    = document.getElementById('f-solution').value.trim();
+
+  if (!text && !textId) { showToast('⚠️ Question text (Indonesian or English) is required.'); return; }
+  if (!answer)          { showToast('⚠️ Answer is required.'); return; }
+
+  // Optional fields are stored only when non-empty.
+  const fields = { type, topic, competition, grade, text, text_id: textId, svg, hint, answer, solution };
+
+  if (editingId) {
+    const idx = questions.findIndex(q => q.id === editingId);
+    if (idx !== -1) {
+      const merged = { ...questions[idx], ...fields };
+      delete merged.options;  // open-ended bank has no options
+      ['text', 'text_id', 'svg', 'hint', 'solution', 'competition', 'grade'].forEach(k => { if (!merged[k]) delete merged[k]; });
+      questions[idx] = merged;
+      showToast('✅ Question updated.');
+    }
+  } else {
+    const newQ = { id: newQuestionId(), type, topic, answer };
+    ['text', 'text_id', 'svg', 'hint', 'solution', 'competition', 'grade'].forEach(k => { if (fields[k]) newQ[k] = fields[k]; });
+    questions.push(newQ);
+    showToast('✅ Question added.');
+  }
+
+  saveToStorage();
+  closeModal();
+  renderTable();
+  refreshFilters();
+  refreshSuggestions();
+}
+
+/* ══════════════════════ DELETE ═════════════════════════════ */
+function confirmDelete(id) {
+  const q = questions.find(x => x.id === id);
+  showConfirm(`Delete this question?\n\n"${(q?.text_id || q?.text || '').substring(0,80)}…"`, () => {
+    questions = questions.filter(x => x.id !== id);
+    saveToStorage();
+    renderTable();
+    refreshFilters();
+    refreshSuggestions();
+    showToast('🗑 Question deleted.');
+  });
+}
+
+function confirmClearAll() {
+  if (questions.length === 0) { showToast('Bank is already empty.'); return; }
+  showConfirm(`This will delete ALL ${questions.length} questions. This cannot be undone.`, () => {
+    questions = [];
+    saveToStorage();
+    renderTable();
+    refreshFilters();
+    refreshSuggestions();
+    showToast('🗑 All questions cleared.');
+  });
+}
+
+/* ══════════════════════ IMPORT / EXPORT ════════════════════ */
+// Build the clean, field-ordered JSON string used by both download and direct save.
+function buildQuestionsJSON() {
+  const clean = questions.map(q => {
+    const o = { id: q.id, type: q.type, topic: q.topic || '' };
+    if (q.competition) o.competition = q.competition;
+    if (q.grade != null && q.grade !== '') o.grade = q.grade;
+    if (q.text) o.text = q.text;
+    if (q.text_id) o.text_id = q.text_id;
+    if (q.svg) o.svg = q.svg;
+    if (q.subtext) o.subtext = q.subtext;
+    if (q.hint) o.hint = q.hint;
+    o.answer = q.answer;
+    if (q.solution) o.solution = q.solution;
+    return o;
+  });
+  return JSON.stringify(clean, null, 2);
+}
+
+function exportJSON() {
+  const blob = new Blob([buildQuestionsJSON()], { type: 'application/json' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = 'questions_open.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('⬇ questions_open.json downloaded — replace the file in your math_open folder.');
+}
+
+/* ══════════════════════ SAVE DIRECT TO FILE ════════════════ */
+// Remembered handle so repeat saves don't re-prompt for the file each time.
+let fileHandle = null;
+
+function supportsFSAccess() {
+  return typeof window.showSaveFilePicker === 'function';
+}
+
+// Entry point for the "Save to File" button.
+// First use: asks you to pick questions_open.json ONCE (browser security requires it).
+// Every save after that is silent — no picker, no download — straight to that file.
+async function saveToFile() {
+  if (!supportsFSAccess()) {
+    const reason = !window.isSecureContext
+      ? 'the page is not in a secure context (open it via http://localhost, not as a file:// path)'
+      : 'this browser does not support the File System Access API (use Chrome or Edge)';
+    showConfirm(
+      `Direct save is unavailable because ${reason}.\n\nClick Confirm to download questions_open.json instead — then replace the file in your math_open folder manually.`,
+      exportJSON
+    );
+    return;
+  }
+
+  // Restore a previously linked file handle if we don't have one in memory.
+  if (!fileHandle) fileHandle = await idbGetHandle();
+
+  if (fileHandle && await verifyWritePermission(fileHandle)) {
+    // Already linked and permitted — save silently, no confirm, no picker.
+    await writeToFile();
+  } else {
+    // No linked file yet (or permission lost) — link it once, then save.
+    showConfirm(
+      `Link and save to questions_open.json?\n\nYou'll pick the file once; after that every save writes to it silently. This OVERWRITES the file on disk.`,
+      linkAndWrite
+    );
+  }
+}
+
+// One-time: open the picker, remember the handle, then write.
+async function linkAndWrite() {
+  try {
+    fileHandle = await window.showSaveFilePicker({
+      suggestedName: 'questions_open.json',
+      types: [{ description: 'JSON file', accept: { 'application/json': ['.json'] } }]
+    });
+    await idbSetHandle(fileHandle);
+    await writeToFile();
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    showToast('⚠️ Could not link file: ' + (err?.message || err));
+    console.error('Link file failed:', err);
+  }
+}
+
+// Writes current questions to the already-linked handle. No picker.
+async function writeToFile() {
+  try {
+    const writable = await fileHandle.createWritable();
+    await writable.write(buildQuestionsJSON());
+    await writable.close();
+    saveToStorage();
+    showToast(`💾 Saved ${questions.length} questions to questions_open.json.`);
+  } catch (err) {
+    showToast('⚠️ Save failed: ' + (err?.message || err));
+    console.error('Save to file failed:', err);
+  }
+}
+
+async function verifyWritePermission(handle) {
+  const opts = { mode: 'readwrite' };
+  try {
+    if ((await handle.queryPermission(opts)) === 'granted') return true;
+    if ((await handle.requestPermission(opts)) === 'granted') return true;
+  } catch (_) { /* older impls may lack these — fall through to re-pick */ }
+  return false;
+}
+
+// Forget the linked file so the next save re-prompts for a (possibly different) file.
+async function unlinkFile() {
+  fileHandle = null;
+  await idbClearHandle();
+  showToast('🔗 File unlinked. Next save will ask you to pick a file.');
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!Array.isArray(data)) throw new Error('Root must be a JSON array.');
+      // Validate each entry
+      data.forEach((q, i) => {
+        if (!q.text && !q.text_id) throw new Error(`Item ${i}: needs "text_id" or "text".`);
+        if (!q.answer) throw new Error(`Item ${i}: missing "answer".`);
+        if (!q.type || !['sa','essay'].includes(q.type)) throw new Error(`Item ${i}: "type" must be "sa" or "essay".`);
+        if (!q.id) q.id = 'o' + String(Date.now() + i).slice(-6);
+      });
+      questions = data;
+      currentPage = 1;
+      saveToStorage();
+      renderTable();
+      refreshFilters();
+      refreshSuggestions();
+      showToast(`✅ Imported ${data.length} questions.`);
+    } catch(err) {
+      alert('Import failed:\n' + err.message);
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+/* ══════════════════════ CONFIRM DIALOG ═════════════════════ */
+function showConfirm(msg, cb) {
+  confirmCallback = cb;
+  document.getElementById('confirm-msg').textContent = msg;
+  document.getElementById('confirm-overlay').classList.add('open');
+  document.getElementById('confirm-ok-btn').onclick = () => {
+    closeConfirm();
+    if (confirmCallback) confirmCallback();
+  };
+}
+
+function closeConfirm() {
+  document.getElementById('confirm-overlay').classList.remove('open');
+}
+
+/* ══════════════════════ TOAST ══════════════════════════════ */
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+/* ══════════════════════ CLOSE ON BACKDROP ══════════════════ */
+document.getElementById('modal-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+});
+document.getElementById('svg-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('svg-overlay')) closeSvgModal();
+});
+</script>
+</body>
+</html>

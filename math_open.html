@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Open</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f4ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 0;
+    }
+
+    .screen { display: none; width: 100%; max-width: 720px; padding: 16px; }
+    .screen.active { display: block; }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px 48px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.10);
+    }
+
+    /* ── Start screen ── */
+    #start-screen .card { text-align: center; }
+    #start-screen h1 { font-size: 2rem; color: #1a237e; margin-bottom: 12px; }
+    #start-screen p  { color: #555; margin-bottom: 8px; line-height: 1.6; }
+
+    .config-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 20px 0 28px;
+    }
+    .config-group { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .config-group label { font-size: .78rem; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: .05em; }
+    .config-group select, .config-group input[type="number"] {
+      padding: 8px 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: .95rem;
+      color: #333;
+      outline: none;
+      transition: border-color .2s;
+      min-width: 150px;
+    }
+    .config-group select:focus, .config-group input[type="number"]:focus { border-color: #3949ab; }
+
+    .bank-info { font-size: .85rem; color: #888; margin-bottom: 20px; }
+    .bank-info span { font-weight: 600; color: #3949ab; }
+
+    /* ── Error screen ── */
+    #error-screen .card { text-align: center; }
+    #error-screen h2 { color: #c62828; margin-bottom: 12px; }
+    #error-screen p  { color: #555; margin-bottom: 20px; line-height: 1.6; }
+    .error-box {
+      background: #ffebee;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: .88rem;
+      color: #c62828;
+      margin-bottom: 24px;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    /* ── Question screen ── */
+    #quiz-screen .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 12px;
+    }
+    .progress-label { font-size: .9rem; color: #555; }
+
+    .question-id-badge {
+      font-size: .72rem;
+      font-weight: 600;
+      color: #9e9e9e;
+      background: #f5f5f5;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 3px 8px;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+
+    .progress-bar-wrap {
+      height: 6px;
+      background: #e0e0e0;
+      border-radius: 4px;
+      margin-bottom: 32px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3949ab, #5c6bc0);
+      border-radius: 4px;
+      transition: width .4s ease;
+    }
+
+    .question-meta {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .badge-sa    { background: #e8f5e9; color: #2e7d32; }
+    .badge-essay { background: #e8eaf6; color: #3949ab; }
+    .badge-topic { background: #fce4ec; color: #880e4f; }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1a237e;
+      line-height: 1.55;
+      margin-bottom: 16px;
+      white-space: pre-wrap;
+    }
+
+    .question-svg {
+      background: #f8f9ff;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 16px 12px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .question-svg svg {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .question-subtext {
+      font-size: .9rem;
+      color: #555;
+      font-style: italic;
+      margin-bottom: 20px;
+      padding: 8px 14px;
+      background: #fffde7;
+      border-left: 3px solid #f9a825;
+      border-radius: 4px;
+      white-space: pre-wrap;
+    }
+
+    .work-area {
+      width: 100%;
+      min-height: 90px;
+      padding: 12px 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: #333;
+      outline: none;
+      resize: vertical;
+      transition: border-color .2s;
+      margin-bottom: 16px;
+    }
+    .work-area:focus { border-color: #3949ab; }
+    .work-label {
+      display: block;
+      font-size: .78rem;
+      font-weight: 600;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 6px;
+    }
+
+    /* ── Reveal buttons & panels ── */
+    .reveal-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .btn-reveal {
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: .92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid;
+      background: #fff;
+      transition: background .2s;
+    }
+    .btn-hint   { border-color: #f9a825; color: #8d6e00; }
+    .btn-hint:hover, .btn-hint.open { background: #fff8e1; }
+    .btn-answer { border-color: #2e7d32; color: #2e7d32; }
+    .btn-answer:hover, .btn-answer.open { background: #e8f5e9; }
+
+    .panel {
+      display: none;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    .panel.open { display: block; }
+    .panel-title {
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+    }
+    .panel-hint   { background: #fffde7; border-left: 4px solid #f9a825; color: #5d4a00; }
+    .panel-hint .panel-title { color: #8d6e00; }
+    .panel-answer { background: #f1f8f2; border-left: 4px solid #2e7d32; color: #1b3d1e; }
+    .panel-answer .panel-title { color: #2e7d32; }
+    .answer-value { font-size: 1.1rem; font-weight: 700; }
+    .solution-block { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #a5d6a7; }
+
+    .self-mark { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #a5d6a7; white-space: normal; }
+    .self-mark .mark-label { font-size: .85rem; color: #555; margin-bottom: 8px; }
+    .mark-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-mark {
+      padding: 7px 16px;
+      border-radius: 8px;
+      border: 2px solid #bdbdbd;
+      background: #fff;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #555;
+    }
+    .btn-mark.right.active { background: #2e7d32; border-color: #2e7d32; color: #fff; }
+    .btn-mark.wrong.active { background: #c62828; border-color: #c62828; color: #fff; }
+    .btn-mark.right:hover { border-color: #2e7d32; }
+    .btn-mark.wrong:hover { border-color: #c62828; }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      gap: 12px;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .1s, box-shadow .2s, background .2s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3949ab, #5c6bc0);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(57,73,171,.35);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(57,73,171,.45); }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #2e7d32, #43a047);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(46,125,50,.35);
+    }
+    .btn-submit:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(46,125,50,.45); }
+
+    .btn-outline { background: transparent; border: 2px solid #3949ab; color: #3949ab; }
+    .btn-outline:hover { background: #e8eaf6; }
+
+    /* ── Result screen ── */
+    #result-screen .card { text-align: center; }
+    #result-screen h2 { font-size: 1.6rem; color: #1a237e; margin-bottom: 8px; }
+    .score-circle {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3949ab, #5c6bc0);
+      color: #fff;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      margin: 24px auto;
+      box-shadow: 0 6px 20px rgba(57,73,171,.4);
+    }
+    .score-circle .big   { font-size: 2rem; font-weight: 700; line-height: 1; }
+    .score-circle .small { font-size: .85rem; opacity: .85; }
+    .result-note { color: #555; font-size: .95rem; margin-bottom: 24px; line-height: 1.6; }
+    .result-btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── Review list ── */
+    .review-list {
+      text-align: left;
+      margin: 8px 0 28px;
+      max-height: 60vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .review-item {
+      border: 1.5px solid #e0e0e0;
+      border-left-width: 5px;
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #fafbff;
+    }
+    .review-item.correct { border-left-color: #2e7d32; background: #f4fbf5; }
+    .review-item.wrong   { border-left-color: #c62828; background: #fdf5f5; }
+    .review-item.unmarked { border-left-color: #9e9e9e; }
+
+    .review-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .review-num { font-weight: 700; color: #3949ab; font-size: .9rem; }
+    .review-status { font-size: .8rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; }
+    .review-status.ok { background: #e8f5e9; color: #2e7d32; }
+    .review-status.no { background: #ffebee; color: #c62828; }
+    .review-status.na { background: #eeeeee; color: #616161; }
+
+    .review-q { font-size: .98rem; font-weight: 600; color: #1a237e; line-height: 1.5; margin-bottom: 8px; white-space: pre-wrap; }
+    .review-ans { font-size: .9rem; color: #555; margin-top: 4px; white-space: pre-wrap; }
+    .review-label { font-weight: 600; margin-right: 6px; }
+
+    /* ── Loading ── */
+    .loading-spinner { text-align: center; padding: 40px 0; color: #777; font-size: 1rem; }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 4px solid #e0e0e0;
+      border-top-color: #3949ab;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 520px) {
+      .card { padding: 28px 22px; }
+      #start-screen h1 { font-size: 1.5rem; }
+      .config-row { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════ LOADING ════════════ -->
+<div id="loading-screen" class="screen active">
+  <div class="card">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      Memuat bank soal…
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ ERROR ════════════ -->
+<div id="error-screen" class="screen">
+  <div class="card">
+    <h2>⚠️ Soal Tidak Dapat Dimuat</h2>
+    <p>Halaman ini membutuhkan file <strong>questions_open.json</strong> di folder yang sama.<br>
+       Buka halaman melalui server lokal (misalnya <code>http://localhost</code>) atau buat bank soal lewat pengelola bank soal.</p>
+    <div class="error-box" id="error-detail"></div>
+    <a href="questions_bank_open.html" class="btn btn-primary" style="display:inline-block;text-decoration:none;">
+      Buka Pengelola Bank Soal
+    </a>
+  </div>
+</div>
+
+<!-- ════════════ START ════════════ -->
+<div id="start-screen" class="screen">
+  <div class="card">
+    <h1>✍️ Math Open</h1>
+    <p>Soal isian dan uraian diambil <strong>secara acak</strong> dari bank soal setiap kali Anda memulai.</p>
+    <p>Petunjuk dan jawaban disembunyikan; klik tombolnya untuk menampilkan.</p>
+    <p class="bank-info" id="bank-info">Bank soal dimuat: <span id="bank-count">0</span> soal</p>
+
+    <div class="config-row">
+      <div class="config-group">
+        <label>Jumlah Soal</label>
+        <input type="number" id="cfg-count" value="10" min="1" max="50" />
+      </div>
+      <div class="config-group">
+        <label>Jenis Soal</label>
+        <select id="cfg-type"><option value="all">Semua</option></select>
+      </div>
+      <div class="config-group">
+        <label>Kompetisi</label>
+        <select id="cfg-competition"><option value="all">Semua</option></select>
+      </div>
+      <div class="config-group">
+        <label>Kelas</label>
+        <select id="cfg-grade"><option value="all">Semua Kelas</option></select>
+      </div>
+      <div class="config-group">
+        <label>Topik</label>
+        <select id="cfg-topic"><option value="all">Semua Topik</option></select>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" onclick="startQuiz()" id="start-btn">Mulai</button>
+    <br><br>
+    <a href="questions_bank_open.html" class="btn btn-outline" style="display:inline-block;text-decoration:none;font-size:.9rem;">
+      ✏️ Kelola Bank Soal
+    </a>
+  </div>
+</div>
+
+<!-- ════════════ QUESTION ════════════ -->
+<div id="quiz-screen" class="screen">
+  <div class="card">
+    <div class="top-bar">
+      <span class="progress-label" id="progress-label">Soal 1 dari 10</span>
+      <span class="question-id-badge" id="question-id-badge"></span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-bar" style="width:10%"></div>
+    </div>
+    <div id="question-container"></div>
+    <div class="btn-row">
+      <button class="btn btn-outline" id="prev-btn" onclick="prevQuestion()">← Sebelumnya</button>
+      <button class="btn btn-submit" id="finish-btn" onclick="finishSession()">Selesai</button>
+      <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Berikutnya →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ RESULT ════════════ -->
+<div id="result-screen" class="screen">
+  <div class="card">
+    <h2>Sesi Selesai 🎉</h2>
+    <div class="score-circle">
+      <span class="big" id="score-display">0/10</span>
+      <span class="small">benar</span>
+    </div>
+    <p class="result-note" id="result-note"></p>
+
+    <div class="review-list" id="review-list"></div>
+
+    <div class="result-btn-row">
+      <button class="btn btn-primary" onclick="restartQuiz()">Ulangi</button>
+      <a href="questions_bank_open.html" class="btn btn-outline" style="text-decoration:none;">Kelola Bank Soal</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════ STATE ════════════════════════════ */
+let ALL_QUESTIONS = [];
+let SESSION_QUESTIONS = [];
+let states = [];          // per question: { hint, answer, mark: null|'right'|'wrong', work }
+let currentIndex = 0;
+let sessionFinished = false;
+
+// Display names for known question types; unknown types are shown as-is.
+const TYPE_LABEL = { sa: 'Isian', essay: 'Uraian' };
+const typeLabel = t => TYPE_LABEL[t] || t || 'Soal';
+
+/* ════════════════════════════ UTILS ════════════════════════════ */
+const $ = id => document.getElementById(id);
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Create an element with optional class and text (text is always set via textContent).
+function el(tag, className, text) {
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+// Show Indonesian text; fall back to English only if no Indonesian version exists.
+function primaryText(q)   { return q.text_id || q.text || ''; }
+
+/* ════════════════════════ LOAD BANK ════════════════════════════ */
+async function loadQuestionBank() {
+  try {
+    const res = await fetch('questions_open.json?_=' + Date.now());
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+    const data = await res.json();
+    if (!Array.isArray(data) || data.length === 0) throw new Error('questions_open.json kosong atau bukan array.');
+    ALL_QUESTIONS = data;
+    initStartScreen();
+  } catch (err) {
+    $('error-detail').textContent = err.message;
+    showScreen('error-screen');
+  }
+}
+
+function fillSelect(selectId, allLabel, values, labelFn) {
+  const sel = $(selectId);
+  sel.innerHTML = '';
+  const all = document.createElement('option');
+  all.value = 'all';
+  all.textContent = allLabel;
+  sel.appendChild(all);
+  values.forEach(v => {
+    const opt = document.createElement('option');
+    opt.value = v;
+    opt.textContent = labelFn ? labelFn(v) : v;
+    sel.appendChild(opt);
+  });
+  sel.value = 'all';
+}
+
+function distinct(key) {
+  return [...new Set(ALL_QUESTIONS.map(q => q[key]).filter(v => v != null && v !== '').map(String))]
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+}
+
+function initStartScreen() {
+  $('bank-count').textContent = ALL_QUESTIONS.length;
+  fillSelect('cfg-type',        'Semua',       distinct('type'), typeLabel);
+  fillSelect('cfg-competition', 'Semua',       distinct('competition'));
+  fillSelect('cfg-grade',       'Semua Kelas', distinct('grade'));
+  fillSelect('cfg-topic',       'Semua Topik', distinct('topic'));
+  showScreen('start-screen');
+}
+
+/* ════════════════════════ START ════════════════════════════════ */
+function startQuiz() {
+  const count       = parseInt($('cfg-count').value) || 10;
+  const type        = $('cfg-type').value;
+  const competition = $('cfg-competition').value;
+  const grade       = $('cfg-grade').value;
+  const topic       = $('cfg-topic').value;
+
+  const pool = ALL_QUESTIONS.filter(q =>
+    (type === 'all'        || q.type === type) &&
+    (competition === 'all' || q.competition === competition) &&
+    (grade === 'all'       || String(q.grade) === grade) &&
+    (topic === 'all'       || q.topic === topic)
+  );
+
+  if (pool.length === 0) {
+    alert('Tidak ada soal untuk filter yang dipilih.');
+    return;
+  }
+
+  SESSION_QUESTIONS = shuffle(pool).slice(0, Math.min(count, pool.length));
+  states = SESSION_QUESTIONS.map(() => ({ hint: false, answer: false, mark: null, work: '' }));
+  currentIndex    = 0;
+  sessionFinished = false;
+
+  showScreen('quiz-screen');
+  renderQuestion();
+}
+
+/* ════════════════════════ RENDER QUESTION ══════════════════════ */
+function renderQuestion() {
+  const q     = SESSION_QUESTIONS[currentIndex];
+  const st    = states[currentIndex];
+  const total = SESSION_QUESTIONS.length;
+
+  $('progress-label').textContent    = `Soal ${currentIndex + 1} dari ${total}`;
+  $('progress-bar').style.width      = `${((currentIndex + 1) / total) * 100}%`;
+  $('question-id-badge').textContent = q.id ? `ID: ${q.id}` : '';
+  $('prev-btn').style.visibility     = currentIndex === 0 ? 'hidden' : 'visible';
+  $('next-btn').textContent          = currentIndex < total - 1 ? 'Berikutnya →' : 'Selesai →';
+  $('finish-btn').style.display      = currentIndex < total - 1 ? '' : 'none';
+
+  const c = $('question-container');
+  c.innerHTML = '';
+
+  // Badges
+  const meta = el('div', 'question-meta');
+  meta.appendChild(el('span', 'badge ' + (q.type === 'essay' ? 'badge-essay' : 'badge-sa'), typeLabel(q.type)));
+  if (q.topic) meta.appendChild(el('span', 'badge badge-topic', q.topic));
+  c.appendChild(meta);
+
+  // Question text
+  c.appendChild(el('p', 'question-text', primaryText(q)));
+
+  // SVG (trusted content authored in the bank)
+  if (q.svg) {
+    const wrap = el('div', 'question-svg');
+    wrap.innerHTML = q.svg;
+    c.appendChild(wrap);
+  }
+
+  if (q.subtext) c.appendChild(el('p', 'question-subtext', q.subtext));
+
+  // Optional scratch area for the student's own answer / working
+  const workLabel = el('label', 'work-label', q.type === 'essay' ? 'Jawaban / langkah Anda (opsional)' : 'Jawaban Anda (opsional)');
+  workLabel.htmlFor = 'work-area';
+  const work = document.createElement('textarea');
+  work.id = 'work-area';
+  work.className = 'work-area';
+  work.placeholder = 'Tulis di sini…';
+  work.value = st.work;
+  work.addEventListener('input', () => { states[currentIndex].work = work.value; });
+  c.appendChild(workLabel);
+  c.appendChild(work);
+
+  // Reveal buttons
+  const row = el('div', 'reveal-row');
+  const hasHint = !!q.hint;
+  let hintBtn = null, hintPanel = null;
+
+  if (hasHint) {
+    hintBtn = el('button', 'btn-reveal btn-hint');
+    hintPanel = el('div', 'panel panel-hint');
+    hintPanel.appendChild(el('div', 'panel-title', '💡 Petunjuk'));
+    hintPanel.appendChild(el('div', '', q.hint));
+    row.appendChild(hintBtn);
+  }
+
+  const ansBtn   = el('button', 'btn-reveal btn-answer');
+  const ansPanel = el('div', 'panel panel-answer');
+  ansPanel.appendChild(el('div', 'panel-title', '✅ Jawaban'));
+  ansPanel.appendChild(el('div', 'answer-value', q.answer || '(belum ada jawaban)'));
+  if (q.solution) {
+    const sol = el('div', 'solution-block');
+    sol.appendChild(el('div', 'panel-title', 'Pembahasan'));
+    sol.appendChild(el('div', '', q.solution));
+    ansPanel.appendChild(sol);
+  }
+
+  // Self-assessment (inside the answer panel)
+  const mark = el('div', 'self-mark');
+  mark.appendChild(el('div', 'mark-label', 'Bagaimana jawaban Anda?'));
+  const markBtns = el('div', 'mark-btns');
+  const rightBtn = el('button', 'btn-mark right', '✔ Benar');
+  const wrongBtn = el('button', 'btn-mark wrong', '✘ Salah / perlu belajar');
+  markBtns.appendChild(rightBtn);
+  markBtns.appendChild(wrongBtn);
+  mark.appendChild(markBtns);
+  ansPanel.appendChild(mark);
+  row.appendChild(ansBtn);
+
+  function syncReveal() {
+    if (hintBtn) {
+      hintPanel.classList.toggle('open', st.hint);
+      hintBtn.classList.toggle('open', st.hint);
+      hintBtn.textContent = st.hint ? '💡 Sembunyikan Petunjuk' : '💡 Tampilkan Petunjuk';
+    }
+    ansPanel.classList.toggle('open', st.answer);
+    ansBtn.classList.toggle('open', st.answer);
+    ansBtn.textContent = st.answer ? '✅ Sembunyikan Jawaban' : '✅ Tampilkan Jawaban';
+    rightBtn.classList.toggle('active', st.mark === 'right');
+    wrongBtn.classList.toggle('active', st.mark === 'wrong');
+  }
+
+  if (hintBtn) hintBtn.addEventListener('click', () => { st.hint = !st.hint; syncReveal(); });
+  ansBtn.addEventListener('click', () => { st.answer = !st.answer; syncReveal(); });
+  rightBtn.addEventListener('click', () => { st.mark = st.mark === 'right' ? null : 'right'; syncReveal(); });
+  wrongBtn.addEventListener('click', () => { st.mark = st.mark === 'wrong' ? null : 'wrong'; syncReveal(); });
+
+  c.appendChild(row);
+  if (hintPanel) c.appendChild(hintPanel);
+  c.appendChild(ansPanel);
+  syncReveal();
+}
+
+/* ════════════════════════ NAVIGATION ══════════════════════════ */
+function prevQuestion() {
+  if (sessionFinished || currentIndex === 0) return;
+  currentIndex--;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (sessionFinished) return;
+  if (currentIndex < SESSION_QUESTIONS.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  } else {
+    finishSession();
+  }
+}
+
+/* ════════════════════════ FINISH ═══════════════════════════════ */
+function finishSession() {
+  if (sessionFinished) return;
+  sessionFinished = true;
+  showResultScreen();
+}
+
+function showResultScreen() {
+  const total   = SESSION_QUESTIONS.length;
+  const right   = states.filter(s => s.mark === 'right').length;
+  const wrong   = states.filter(s => s.mark === 'wrong').length;
+  const unrated = total - right - wrong;
+  const pct     = (right / total) * 100;
+
+  $('score-display').textContent = `${right}/${total}`;
+
+  let note = pct === 100 ? '🏆 Sempurna! Kerja bagus!'
+           : pct >= 80  ? '⭐ Hebat! Pemahaman Anda sudah kuat.'
+           : pct >= 60  ? '👍 Cukup baik! Pelajari lagi soal yang salah.'
+           : right + wrong === 0 ? 'Anda belum menilai jawaban sendiri.'
+           : '📚 Terus berlatih, Anda pasti bisa!';
+  note += ` (Penilaian mandiri: ${right} benar, ${wrong} salah, ${unrated} belum dinilai.)`;
+  $('result-note').textContent = note;
+
+  renderReview();
+  showScreen('result-screen');
+}
+
+/* ════════════════════════ REVIEW LIST ═════════════════════════ */
+function renderReview() {
+  const list = $('review-list');
+  list.innerHTML = '';
+
+  SESSION_QUESTIONS.forEach((q, i) => {
+    const st = states[i];
+    const cls = st.mark === 'right' ? 'correct' : st.mark === 'wrong' ? 'wrong' : 'unmarked';
+    const statusCls  = st.mark === 'right' ? 'ok' : st.mark === 'wrong' ? 'no' : 'na';
+    const statusText = st.mark === 'right' ? '✔ Benar' : st.mark === 'wrong' ? '✘ Salah' : '– Belum dinilai';
+
+    const item = el('div', 'review-item ' + cls);
+
+    const head = el('div', 'review-head');
+    head.appendChild(el('span', 'review-num', `Soal ${i + 1}`));
+    head.appendChild(el('span', 'review-status ' + statusCls, statusText));
+    item.appendChild(head);
+
+    item.appendChild(el('div', 'review-q', primaryText(q)));
+
+    const yours = el('div', 'review-ans');
+    yours.appendChild(el('span', 'review-label', 'Jawaban Anda:'));
+    yours.appendChild(document.createTextNode(st.work.trim() || '(kosong)'));
+    item.appendChild(yours);
+
+    const key = el('div', 'review-ans');
+    key.appendChild(el('span', 'review-label', 'Kunci jawaban:'));
+    key.appendChild(document.createTextNode(q.answer || '—'));
+    item.appendChild(key);
+
+    list.appendChild(item);
+  });
+}
+
+/* ════════════════════════ RESTART ═════════════════════════════ */
+function restartQuiz() { showScreen('start-screen'); }
+
+/* ════════════════════════ INIT ════════════════════════════════ */
+loadQuestionBank();
+</script>
+</body>
+</html>

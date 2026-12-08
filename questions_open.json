@@ -1,0 +1,200 @@
+[
+  {
+    "id": "o001",
+    "type": "essay",
+    "topic": "Bilangan dan Operasi",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Tentukan bilangan asli terkecil yang jika dibagi 3 bersisa 2, dibagi 4 bersisa 3, dibagi 5 bersisa 4, dan dibagi 6 bersisa 5. Jelaskan langkah-langkahmu!",
+    "hint": "Perhatikan bahwa setiap sisa selalu kurang 1 dari pembaginya. Artinya, jika bilangan itu ditambah 1, maka bilangan tersebut habis dibagi 3, 4, 5, dan 6 sekaligus.",
+    "answer": "59",
+    "solution": "Misalkan bilangan itu N.\n• N ≡ 2 (mod 3), maka N + 1 habis dibagi 3\n• N ≡ 3 (mod 4), maka N + 1 habis dibagi 4\n• N ≡ 4 (mod 5), maka N + 1 habis dibagi 5\n• N ≡ 5 (mod 6), maka N + 1 habis dibagi 6\n\nJadi N + 1 adalah kelipatan persekutuan dari 3, 4, 5, dan 6.\nKPK(3, 4, 5, 6) = 60.\nBilangan terkecil: N + 1 = 60, sehingga N = 59."
+  },
+  {
+    "id": "o002",
+    "type": "essay",
+    "topic": "Aljabar dan Pola",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Perhatikan pola bilangan berikut:\n1, 3, 6, 10, 15, ...\na) Tentukan dua suku berikutnya.\nb) Temukan rumus suku ke-n dari pola tersebut.\nc) Tentukan suku ke-20.",
+    "hint": "Selisih antar suku berurutan adalah 2, 3, 4, 5, ... (bertambah 1). Pola ini adalah bilangan segitiga. Coba hubungkan suku ke-n dengan rumus n(n + 1)/2.",
+    "answer": "a) 21 dan 28; b) Uₙ = n(n + 1)/2; c) 210",
+    "solution": "a) Selisih: 3 − 1 = 2, 6 − 3 = 3, 10 − 6 = 4, 15 − 10 = 5. Selisih berikutnya 6 dan 7.\nSuku berikut: 15 + 6 = 21, lalu 21 + 7 = 28.\n\nb) Pola bilangan segitiga: Uₙ = n(n + 1)/2.\n\nc) U₂₀ = (20 × 21)/2 = 210."
+  },
+  {
+    "id": "o003",
+    "type": "essay",
+    "topic": "Geometri dan Pengukuran",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Sebuah taman berbentuk persegi panjang berukuran 20 m × 15 m. Di sekeliling taman akan dibuat jalan setapak dengan lebar yang sama x meter (jalan berada di luar taman). Jika luas total jalan setapak adalah 246 m², tentukan lebar jalan tersebut. Jelaskan caranya!",
+    "hint": "Luas jalan = luas persegi panjang besar (taman + jalan) dikurangi luas taman. Persegi panjang besar berukuran (20 + 2x) × (15 + 2x) karena jalan ada di keempat sisi.",
+    "answer": "Lebar jalan = 3 m",
+    "solution": "Luas taman = 20 × 15 = 300 m².\nLuas total (taman + jalan) = (20 + 2x)(15 + 2x).\nLuas jalan = (20 + 2x)(15 + 2x) − 300 = 246.\n\nHitung:\n(20 + 2x)(15 + 2x) = 300 + 40x + 30x + 4x² = 300 + 70x + 4x².\nMaka:\n300 + 70x + 4x² − 300 = 246\n4x² + 70x = 246\n2x² + 35x − 123 = 0.\n\nFaktorkan: x = 3 memenuhi karena 2(9) + 35(3) − 123 = 18 + 105 − 123 = 0.\nDiperoleh (2x − 6)(x + 20,5) = 0, sehingga x = 3 (ambil yang positif)."
+  },
+  {
+    "id": "o004",
+    "type": "essay",
+    "topic": "Data, Statistika, dan Peluang",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Nilai ulangan matematika 9 siswa adalah:\n7, 8, 6, 9, 8, 10, 7, 8, 5.\na) Tentukan mean (rata-rata), median, dan modus.\nb) Jika satu siswa lagi mengikuti ulangan dan mendapat nilai x, rata-rata 10 siswa menjadi 8. Tentukan x.\nc) Dari data 10 siswa tersebut, jika dipilih satu siswa secara acak, berapa peluang terpilih siswa dengan nilai di atas rata-rata?",
+    "hint": "Urutkan data dulu untuk median. Untuk (b) gunakan jumlah total nilai. Untuk (c) bandingkan nilai dengan rata-rata baru (8).",
+    "answer": "a) mean ≈ 7,56, median 8, modus 8; b) x = 12; c) 3/10",
+    "solution": "a) Jumlah nilai = 7 + 8 + 6 + 9 + 8 + 10 + 7 + 8 + 5 = 68. Mean = 68/9 ≈ 7,56.\nUrutkan: 5, 6, 7, 7, 8, 8, 8, 9, 10. Median (data ke-5) = 8. Modus = 8 (muncul 3 kali).\n\nb) Rata-rata 10 siswa = 8, total = 80. 68 + x = 80, sehingga x = 12.\n\nc) Data 10 siswa: 5, 6, 7, 7, 8, 8, 8, 9, 10, 12. Rata-rata = 8. Nilai di atas 8: 9, 10, 12 yaitu 3 siswa. Peluang = 3/10."
+  },
+  {
+    "id": "o005",
+    "type": "essay",
+    "topic": "Bilangan dan Operasi",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Gunakan angka 2, 3, 5, dan 7 masing-masing tepat satu kali, bersama operasi +, −, ×, ÷ dan tanda kurung.\na) Tuliskan tiga ekspresi berbeda yang hasilnya bilangan bulat genap.\nb) Tuliskan dua ekspresi berbeda yang hasilnya bilangan bulat ganjil.\nc) Dari semua ekspresimu di (a) dan (b), apakah ada yang hasilnya sama? Tunjukkan.",
+    "hint": "Karena semua angka yang diberikan ganjil kecuali 2, hasil genap paling mudah diperoleh dengan menjadikan 2 sebagai faktor perkalian, atau membuat pengurangan dua bilangan ganjil. Periksa hasil akhirmu: genap atau ganjil.",
+    "answer": "Contoh jawaban (ada banyak jawaban benar lain):\na) (7 − 5) × 3 + 2 = 8; (7 − 3) × 5 + 2 = 22; 7 × 3 − 5 + 2 = 18\nb) 7 + 5 + 3 − 2 = 13; 7 × 5 − 3 × 2 = 29\nc) Jawab sesuai ekspresi siswa.",
+    "solution": "a) Tiga ekspresi hasil genap:\n• (7 − 5) × 3 + 2 = 2 × 3 + 2 = 8\n• (7 − 3) × 5 + 2 = 4 × 5 + 2 = 22\n• 7 × 3 − 5 + 2 = 21 − 5 + 2 = 18\n\nb) Dua ekspresi hasil ganjil:\n• 7 + 5 + 3 − 2 = 13\n• 7 × 5 − 3 × 2 = 35 − 6 = 29\n\nc) Contoh ekspresi dengan hasil berbeda: 7 + 5 + 3 − 2 = 13 dan (7 × 5 − 3) ÷ 2 = 32 ÷ 2 = 16.\nAgar bagian (c) terpenuhi, cukup minta siswa memeriksa semua ekspresinya. Jika tidak ada yang sama, jawaban \"tidak ada\" juga benar selama ekspresinya valid.\nKunci: jawab sesuai ekspresi siswa; terima \"ada\" maupun \"tidak ada\" asalkan diperiksa dengan benar."
+  },
+  {
+    "id": "o006",
+    "type": "essay",
+    "topic": "Aljabar dan Pola",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Perhatikan pola batang korek api:\n• Bangun 1: 4 batang (1 persegi)\n• Bangun 2: 7 batang (2 persegi berdampingan)\n• Bangun 3: 10 batang (3 persegi berdampingan)\na) Tentukan banyak batang bangun ke-10 dengan dua cara berbeda.\nb) Tuliskan rumus umum bangun ke-n dan jelaskan alasanmu.\nc) Apakah mungkin suatu bangun memerlukan tepat 100 batang? Jelaskan.",
+    "hint": "Selisih tiap bangun tetap 3. Cara 1: pola bilangan 4 + (n − 1) × 3. Cara 2: 1 batang sisi kiri + tiap persegi menyumbang 3 batang. Untuk (c), periksa apakah 100 dapat ditulis 3n + 1.",
+    "answer": "a) 31; b) Uₙ = 3n + 1; c) Mungkin, n = 33. (Semua bulat.)",
+    "solution": "a) Dua cara:\n• Cara 1 (pola bilangan): U₁₀ = 4 + 9 × 3 = 31.\n• Cara 2 (1 batang sisi kiri + 3 batang tiap persegi): 1 + 10 × 3 = 31.\n\nb) Uₙ = 3n + 1. Alasan: 1 batang sisi paling kiri, ditambah 3 batang untuk setiap persegi (n persegi).\n\nc) 3n + 1 = 100 ⇒ 3n = 99 ⇒ n = 33. Mungkin, yaitu bangun ke-33."
+  },
+  {
+    "id": "o007",
+    "type": "essay",
+    "topic": "Geometri dan Pengukuran",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Kamu memiliki tali sepanjang 24 cm. Kamu boleh membentuk persegi atau persegi panjang dengan panjang sisi bilangan bulat (dalam cm), dan kelilingnya harus tepat 24 cm.\na) Tuliskan tiga persegi panjang berbeda (termasuk persegi bila ada) yang kelilingnya 24 cm, lalu hitung luas masing-masing.\nb) Bangun manakah di antara jawabanmu yang luasnya terbesar? Berapa luasnya?\nc) Adakah dua bangun berbeda yang luasnya sama? Tunjukkan, atau jelaskan mengapa tidak ada.",
+    "hint": "Keliling 24 cm berarti p + l = 12. Coba pasangan bilangan bulat yang jumlahnya 12: (11, 1), (10, 2), (9, 3), (8, 4), (7, 5), (6, 6). Luas = p × l.",
+    "answer": "a) contoh luas 20, 32, 36; b) persegi 6 × 6, luas 36 cm²; c) tidak ada (semua luas berbeda). (Semua bulat.)",
+    "solution": "a) Contoh tiga bangun (semua keliling 24 cm):\n• 10 × 2: luas 20 cm²\n• 8 × 4: luas 32 cm²\n• 6 × 6 (persegi): luas 36 cm²\n\nb) Dari semua pasangan p + l = 12, luas terbesar saat p = l = 6, yaitu persegi 6 × 6 dengan luas 36 cm². (Bisa ditunjukkan: 6 × 6 = 36 lebih besar dari 7 × 5 = 35, 8 × 4 = 32, dst.)\n\nc) Karena p + l = 12 menentukan l = 12 − p, luas = p(12 − p). Pasangan berbeda memberi luas berbeda (mis. 11 × 1 = 11, 10 × 2 = 20, 9 × 3 = 27, 8 × 4 = 32, 7 × 5 = 35, 6 × 6 = 36), maka tidak ada dua persegi panjang berbeda (dengan sisi bulat, keliling 24) yang luasnya sama. Jawaban \"tidak ada\" disertai daftar ini benar."
+  },
+  {
+    "id": "o008",
+    "type": "essay",
+    "topic": "Data, Statistika, dan Peluang",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Dalam kotak terdapat bola bernomor 1 sampai 10. Satu bola diambil acak.\na) Buatlah dua aturan berbeda sehingga peluang menang = 1/2. Jelaskan.\nb) Buatlah satu aturan dengan peluang menang < 1/2 dan satu aturan dengan peluang menang > 1/2.\nc) Adakah aturan yang membuat peluang menang tepat 3/5? Jika ada, tuliskan; jika tidak, jelaskan.",
+    "hint": "Ada 10 bola, jadi peluang = (banyak bola menang) : 10. Peluang 1/2 butuh 5 bola menang; peluang 3/5 = 6/10 butuh 6 bola menang.",
+    "answer": "a) ganjil / nomor > 5; b) kelipatan 4 (1/5) dan nomor < 8 (7/10); c) ada, nomor 1–6 (3/5). (Semua pecahan sederhana.)",
+    "solution": "a) Dua aturan peluang 1/2 (butuh 5 bola menang):\n• Menang jika nomor ganjil (1, 3, 5, 7, 9): 5/10 = 1/2.\n• Menang jika nomor lebih dari 5 (6, 7, 8, 9, 10): 5/10 = 1/2.\n\nb) Contoh:\n• Kurang dari 1/2: menang jika nomor kelipatan 4 (4, 8): 2/10 = 1/5.\n• Lebih dari 1/2: menang jika nomor kurang dari 8 (1–7): 7/10.\n\nc) 3/5 = 6/10, butuh tepat 6 bola menang. Ada, contoh: menang jika nomor 1 sampai 6: 6/10 = 3/5."
+  },
+  {
+    "id": "o009",
+    "type": "essay",
+    "topic": "Bilangan dan Operasi",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Kalkulatormu rusak! Tombol angka 2, 5, dan tombol operasi + (tambah) tidak bisa ditekan. Kamu harus membuat kalkulator menampilkan angka 240.\na) Tunjukkan tiga cara yang benar-benar berbeda untuk mendapatkan angka 240!\nb) Tantangan: Bisakah kamu menemukan cara yang menggunakan setidaknya dua operasi hitung berbeda (misalnya perkalian dan pengurangan)? Tunjukkan!",
+    "hint": "Karena tombol 2, 5, dan + rusak, kamu hanya bisa mengetik angka yang tidak mengandung digit 2 atau 5 (misal: 3, 4, 6, 8, 10). Gunakan operasi perkalian (×), pembagian (÷), atau pengurangan (−) untuk membentuk angka 240.",
+    "answer": "Contoh jawaban (ada banyak jawaban benar lain):\na) 3 × 80 = 240; 4 × 60 = 240; 6 × 40 = 240\nb) (10 × 30) − 60 = 240; (100 × 3) − 60 = 240; 900 ÷ 3 − 60 = 240",
+    "solution": "a) Tiga cara berbeda (tanpa angka 2, 5, dan +):\n• 3 × 80 = 240\n• 4 × 60 = 240\n• 6 × 40 = 240\n\nb) Cara dengan dua operasi berbeda (tanpa angka 2, 5, dan +):\n• (10 × 30) − 60 = 300 − 60 = 240\n• (100 × 3) − 60 = 240\n• 900 ÷ 3 − 60 = 300 − 60 = 240"
+  },
+  {
+    "id": "o010",
+    "type": "essay",
+    "topic": "Pecahan, Rasio, atau Persen",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Kamu sedang membuat adonan camilan dari kacang, kismis, dan cokelat bubuk.\na) Tentukan persentase (atau pecahan) untuk setiap bahan sehingga total seluruh adonan tepat 100%.\nb) Syaratnya: porsi kacang harus lebih banyak daripada kismis, dan porsi cokelat harus lebih sedikit daripada kismis.\nc) Jika kamu ingin membuat adonan sebanyak 2 kg, berapa gram berat masing-masing bahan yang kamu butuhkan? Tunjukkan perhitunganmu!",
+    "hint": "Pilih tiga persentase yang jika dijumlahkan hasilnya 100, dengan urutan: Kacang > Kismis > Cokelat. Agar angkanya rapi, gunakan persentase kelipatan 10 atau 20. Ingat, 1 kg = 1000 gram.",
+    "answer": "Contoh jawaban (ada banyak jawaban benar lain):\nKacang 50%, kismis 30%, cokelat 20%.\nUntuk 2 kg: kacang 1000 gram, kismis 600 gram, cokelat 400 gram.",
+    "solution": "a) & b) Menentukan persentase dengan urutan yang benar:\n• Kacang: 50%\n• Kismis: 30%\n• Cokelat: 20%\nTotal = 50% + 30% + 20% = 100%. Kacang (50) > Kismis (30) > Cokelat (20).\n\nc) Berat untuk 2 kg (2000 gram) adonan:\n• Kacang = 50% × 2000 = 1000 gram\n• Kismis = 30% × 2000 = 600 gram\n• Cokelat = 20% × 2000 = 400 gram"
+  },
+  {
+    "id": "o011",
+    "type": "essay",
+    "topic": "Geometri dan Pengukuran",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Kamu memiliki pagar sepanjang 36 meter untuk membangun kebun sayur berbentuk persegi panjang (panjang dan lebarnya harus bilangan bulat dalam meter).\na) Gambarkan atau jelaskan setidaknya tiga persegi panjang berbeda yang bisa kamu buat menggunakan seluruh pagar 36 meter tersebut.\nb) Hitung luas dari masing-masing kebun tersebut!\nc) Bentuk kebun manakah yang akan kamu rekomendasikan kepada petani? Mengapa?",
+    "hint": "Keliling persegi panjang adalah 36 m, berarti Panjang + Lebar = 18 m. Cobalah pasangan bilangan bulat yang jumlahnya 18 (misal: 10 dan 8, 12 dan 6, 15 dan 3). Luas = Panjang × Lebar.",
+    "answer": "Contoh jawaban (ada banyak jawaban benar lain):\na) & b) 10 m × 8 m (luas 80 m²); 12 m × 6 m (luas 72 m²); 15 m × 3 m (luas 45 m²); bisa juga persegi 9 m × 9 m (luas 81 m²).\nc) Persegi 9 m × 9 m, karena luasnya paling besar (81 m²).",
+    "solution": "a) & b) Tiga persegi panjang berbeda (keliling = 36 m):\n• Panjang 10 m, lebar 8 m → luas = 10 × 8 = 80 m²\n• Panjang 12 m, lebar 6 m → luas = 12 × 6 = 72 m²\n• Panjang 15 m, lebar 3 m → luas = 15 × 3 = 45 m²\n(Bisa juga persegi 9 × 9 dengan luas 81 m².)\n\nc) Rekomendasi: persegi (9 m × 9 m).\nAlasan: dengan keliling (pagar) yang sama, bentuk persegi (yang paling mendekati lingkaran) menghasilkan luas area kebun yang paling besar, yaitu 81 m², sehingga petani mendapat lahan tanam paling luas."
+  },
+  {
+    "id": "o012",
+    "type": "essay",
+    "topic": "Aljabar dan Pola",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Saat kamu memasukkan angka 3 ke dalam sebuah mesin fungsi, angka 11 akan keluar.\na) Ciptakan sebuah aturan dua langkah untuk mesin tersebut (contoh langkah: mengalikan, lalu menjumlahkan).\nb) Dengan aturan buatanmu, tentukan angka yang keluar jika kamu memasukkan angka 5, 10, dan 0!\nc) Ciptakan aturan dua langkah lain yang benar-benar berbeda, tetapi juga mengubah angka 3 menjadi 11. Tunjukkan hasil keluaran untuk angka 5, 10, dan 0 berdasarkan aturan barumu!",
+    "hint": "Aturan dua langkah berarti mesin melakukan satu operasi hitung, lalu operasi hitung kedua. Untuk membuat 3 menjadi 11, kamu bisa menggunakan perkalian dan penjumlahan (misal: dikali 3 lalu ditambah 2), atau perkalian dan pengurangan, atau penjumlahan lalu perkalian.",
+    "answer": "Contoh jawaban (ada banyak jawaban benar lain):\na) Aturan 1: kalikan dengan 3, lalu tambahkan 2.\nb) 5 → 17; 10 → 32; 0 → 2\nc) Aturan 2: kalikan dengan 4, lalu kurangi 1. 5 → 19; 10 → 39; 0 → −1",
+    "solution": "a) Aturan 1: \"Kalikan dengan 3, lalu tambahkan 2\".\nUji: 3 × 3 + 2 = 9 + 2 = 11. Benar!\n\nb) Keluaran Aturan 1:\n• Masukan 5 → (5 × 3) + 2 = 15 + 2 = 17\n• Masukan 10 → (10 × 3) + 2 = 30 + 2 = 32\n• Masukan 0 → (0 × 3) + 2 = 0 + 2 = 2\n\nc) Aturan 2 (berbeda): \"Kalikan dengan 4, lalu kurangi 1\".\nUji: 3 × 4 − 1 = 12 − 1 = 11. Benar!\nKeluaran Aturan 2:\n• Masukan 5 → (5 × 4) − 1 = 20 − 1 = 19\n• Masukan 10 → (10 × 4) − 1 = 40 − 1 = 39\n• Masukan 0 → (0 × 4) − 1 = 0 − 1 = −1"
+  },
+  {
+    "id": "o013",
+    "type": "essay",
+    "topic": "Soal Cerita dan Uang",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Kamu ditugaskan membeli camilan dan minuman untuk 15 siswa dengan anggaran maksimal Rp150.000.\na) Buatlah daftar belanja dengan harga yang realistis untuk setidaknya tiga jenis barang (misalnya: makanan ringan, kue, dan air mineral).\nb) Tunjukkan total biaya belanjaanmu dan berapa banyak uang kembalian yang tersisa!\nc) Jelaskan bagaimana kamu memastikan setiap siswa mendapatkan porsi bagian yang adil (sama rata) tanpa melebihi anggaran!",
+    "hint": "Karena ada 15 siswa, belilah barang dalam jumlah yang mudah dibagi dengan 15 (misal: 15 bungkus, 30 bungkus, atau 45 bungkus). Buatlah harga satuan yang bulat agar totalnya mudah dihitung dan tidak melebihi Rp150.000.",
+    "answer": "Contoh jawaban (ada banyak jawaban benar lain):\n15 bungkus keripik × Rp5.000 = Rp75.000; 30 buah kue × Rp1.500 = Rp45.000; 1 kotak air mineral (24 gelas) × Rp20.000 = Rp20.000.\nTotal biaya Rp140.000, uang kembalian Rp10.000.",
+    "solution": "a) & b) Daftar belanja (anggaran Rp150.000):\n• 15 bungkus keripik × Rp5.000 = Rp75.000\n• 30 buah kue × Rp1.500 = Rp45.000\n• 1 kotak air mineral (isi 24 gelas) × Rp20.000 = Rp20.000\nTotal biaya: Rp75.000 + Rp45.000 + Rp20.000 = Rp140.000\nSisa uang (kembalian): Rp150.000 − Rp140.000 = Rp10.000\n\nc) Penjelasan pembagian adil:\n• Keripik: 15 bungkus untuk 15 siswa → masing-masing dapat 1 bungkus.\n• Kue: 30 buah untuk 15 siswa → masing-masing dapat 2 buah.\n• Air mineral: 24 gelas (lebih dari cukup untuk 15 siswa), sehingga setiap siswa bisa mendapat 1 gelas, bahkan ada sisa 9 gelas untuk guru atau cadangan.\nKarena barang sudah dibeli dalam jumlah kelipatan siswa, pembagiannya adil dan total belanja Rp140.000 tidak melebihi batas Rp150.000."
+  },
+  {
+    "id": "o014",
+    "type": "essay",
+    "topic": "Teori Bilangan & Digit",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Bilangan palindrom adalah bilangan yang dibaca sama dari depan maupun belakang (seperti 141 atau 3883). Sebuah bilangan berubah menjadi palindrom melalui proses: balik angkanya, lalu jumlahkan dengan angka aslinya (misal: 19 + 91 = 110).\na) Tentukan tiga bilangan dua digit berbeda yang menjadi palindrom dalam tepat dua langkah.\nb) Bisakah kamu membuktikan bahwa bilangan 79 membutuhkan tepat enam langkah untuk menjadi palindrom? Tunjukkan proses perhitungannya secara berurutan!",
+    "hint": "Untuk (a), jangan menebak acak. Perhatikan jumlah digitnya. Jika jumlah kedua digit ditambah hasil baliknya menghasilkan lebih dari 9 (terjadi proses \"simpan/carry\"), maka akan terbentuk bilangan 3 digit (seperti 110). Untuk (b), hitung langkah demi langkah dengan teliti tanpa ada yang terlewat.",
+    "answer": "a) Contoh (ada banyak jawaban benar lain): 19, 28, 48, masing-masing menjadi palindrom dalam 2 langkah.\nb) 79 → 176 → 847 → 1595 → 7546 → 14003 → 44044 (palindrom tercapai di langkah ke-6).",
+    "solution": "a) Tiga bilangan (banyak jawaban benar lain):\n• 19: 19 + 91 = 110 → 110 + 011 = 121 (2 langkah)\n• 28: 28 + 82 = 110 → 110 + 011 = 121 (2 langkah)\n• 48: 48 + 84 = 132 → 132 + 231 = 363 (2 langkah)\n\nb) Membuktikan 79 butuh 6 langkah:\n1. 79 + 97 = 176\n2. 176 + 671 = 847\n3. 847 + 748 = 1595\n4. 1595 + 5951 = 7546\n5. 7546 + 6457 = 14003\n6. 14003 + 30041 = 44044 (palindrom tercapai di langkah ke-6).\nHasil langkah 1 sampai 5 (176, 847, 1595, 7546, 14003) bukan palindrom, jadi 6 langkah adalah yang tepat."
+  },
+  {
+    "id": "o015",
+    "type": "essay",
+    "topic": "Kombinatorika & Logika",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Sebuah sekolah akan membentuk tim matematika beranggotakan 4 orang dari 6 finalis: Ayu, Budi, Citra, Dimas, Eka, dan Farhan. Syaratnya:\n• Ayu dan Budi menolak berada di tim yang sama tanpa satu sama lain (jika salah satu masuk, yang lain harus masuk).\n• Citra dan Dimas tidak boleh berada di tim pada saat yang bersamaan.\n• Setidaknya satu dari Eka atau Farhan harus dipilih.\na) Sebutkan seluruh tim yang sah (buktikan bahwa kamu telah menemukan semuanya, tidak kurang dan tidak lebih) dengan menggunakan strategi pembagian kasus yang rapi!\nb) Jelaskan mengapa strategi pembagian kasus (Casework) sangat penting dalam soal ini.",
+    "hint": "Gunakan Systematic Casework. Mulailah dengan aturan yang paling ketat: Ayu dan Budi harus selalu bersama. Buat 2 kasus utama: Kasus 1: Ayu & Budi MASUK, dan Kasus 2: Ayu & Budi TIDAK MASUK. Uji sisa syaratnya di setiap kasus.",
+    "answer": "a) Ada 5 tim yang sah:\n{Ayu, Budi, Citra, Eka}\n{Ayu, Budi, Citra, Farhan}\n{Ayu, Budi, Dimas, Eka}\n{Ayu, Budi, Dimas, Farhan}\n{Ayu, Budi, Eka, Farhan}\nb) Strategi pembagian kasus mencegah penghitungan ganda dan kombinasi yang terlewat.",
+    "solution": "a) Ada 5 tim yang sah.\n\n• Kasus 1: Ayu & Budi MASUK. (Sisa 2 kursi untuk Citra, Dimas, Eka, Farhan.) Karena Citra & Dimas tidak boleh bersama, kita harus memilih minimal satu dari Eka/Farhan.\n   - {Ayu, Budi, Citra, Eka}\n   - {Ayu, Budi, Citra, Farhan}\n   - {Ayu, Budi, Dimas, Eka}\n   - {Ayu, Budi, Dimas, Farhan}\n   - {Ayu, Budi, Eka, Farhan}\n   (Pasangan Citra + Dimas dicoret karena melanggar syarat.)\n\n• Kasus 2: Ayu & Budi TIDAK MASUK. (Sisa 4 kursi untuk Citra, Dimas, Eka, Farhan.) Karena harus memilih 4 orang dari 4 orang, maka semuanya harus masuk. Namun, ini melanggar aturan karena Citra dan Dimas akan bersama.\n   - Tidak ada tim yang sah di kasus ini.\n\nTotal: 5 + 0 = 5 tim.\n\nb) Strategi ini penting agar kita tidak menghitung ganda (duplikat) atau melewatkan kombinasi, memecah masalah yang rumit menjadi bagian-bagian kecil yang saling lepas (mutually exclusive)."
+  },
+  {
+    "id": "o016",
+    "type": "essay",
+    "topic": "Penalaran Spasial & Geometri",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Bayangkan kamu memiliki kubus kayu padat berukuran 3 × 3 × 3 yang terdiri dari 27 kubus satuan kecil 1 × 1 × 1. Seluruh permukaan luar kubus besar dicat biru (Luas awal = 54 satuan luas).\na) Jika kamu ingin melepas tepat 4 kubus satuan sehingga bentuk yang tersisa memiliki luas permukaan total maksimal, kubus bagian mana sajakah yang harus kamu lepas? Jelaskan alasannya!\nb) Hitunglah luas permukaan baru dari desain maksimal tersebut!\nc) Tunjukkan satu desain alternatif lain dengan melepas 4 kubus yang menghasilkan luas permukaan berbeda (tetap lebih besar dari 54).",
+    "hint": "Hitunglah Net Change (Perubahan Bersih) dari setiap kubus yang dilepas:\n• Kubus sudut: membuang 3 sisi, memunculkan 3 sisi baru → Netral (0).\n• Kubus rusuk: membuang 2 sisi, memunculkan 4 sisi baru → +2.\n• Kubus tengah muka: membuang 1 sisi, memunculkan 5 sisi baru → +4.\nUntuk hasil maksimal, lepaslah kubus yang memberikan keuntungan terbesar. Pastikan kubus yang dilepas tidak bersentuhan agar tidak menutupi muka baru.",
+    "answer": "a) Lepas 4 kubus tengah muka yang berada di 4 sisi permukaan yang berbeda (masing-masing +4).\nb) 54 + (4 × 4) = 70 satuan luas.\nc) Contoh: lepas 2 kubus tengah muka dan 2 kubus rusuk, luas baru 66 satuan luas.",
+    "solution": "a) Lepas 4 kubus tengah muka yang berada di 4 sisi permukaan yang berbeda. Setiap kubus tengah muka menyumbang +4 luas permukaan.\n\nb) Luas permukaan baru = luas awal + (4 kubus × 4) = 54 + 16 = 70 satuan luas.\n\nc) Desain alternatif: lepas 2 kubus tengah muka (+4 masing-masing) dan 2 kubus rusuk (+2 masing-masing).\nLuas baru = 54 + 8 + 4 = 66 satuan luas."
+  },
+  {
+    "id": "o017",
+    "type": "essay",
+    "topic": "Pola & Barisan",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Sebuah pola tangga dibangun menggunakan ubin persegi:\n• Langkah 1 = 1 ubin, Langkah 2 = 3 ubin, Langkah 3 = 6 ubin (kolom berisi 1, 2, 3).\na) Berapa banyak ubin yang dibutuhkan untuk Langkah 10? Tunjukkan dua cara berbeda (metode pasangan angka dan metode visual) tanpa menggambar satu per satu!\nb) Jika kamu memiliki 100 ubin, berapakah tangga lengkap tertinggi yang bisa kamu bangun?\nc) Dari sisa ubin di poin (b), sebutkan tiga bentuk bangun datar berbeda yang bisa kamu buat menggunakan seluruh sisa ubin tersebut!",
+    "hint": "Ini adalah bilangan segitiga. Gunakan metode Gauss Pairing (pasangkan angka terkecil dan terbesar) atau Visual Doubling (dua tangga digabung menjadi persegi panjang). Untuk (b), gunakan rumus n(n + 1)/2 dan cari n yang mendekati 100.",
+    "answer": "a) 55 ubin\nb) Langkah 13 (membutuhkan 91 ubin)\nc) Sisa 9 ubin. Tiga bentuk berbeda: persegi 3 × 3; persegi panjang 1 × 9; tangga Langkah 3 ditambah persegi panjang 1 × 3.",
+    "solution": "a) Langkah 10 = 55 ubin.\n• Cara 1 (Gauss Pairing): (1 + 10) + (2 + 9) + (3 + 8) + (4 + 7) + (5 + 6) = 11 × 5 = 55.\n• Cara 2 (Visual Doubling): dua tangga disatukan membentuk persegi panjang 10 × 11. Luasnya 110, dibagi 2 = 55.\n\nb) Tangga langkah 13 membutuhkan (13 × 14)/2 = 91 ubin. Langkah 14 butuh 105 (kelebihan). Jadi, tangga tertinggi adalah Langkah 13.\n\nc) Sisa ubin = 100 − 91 = 9 ubin.\nTiga bentuk berbeda:\n• Persegi 3 × 3\n• Persegi panjang 1 × 9\n• Tangga Langkah 3 (butuh 6 ubin) ditambah sisa 3 ubin berbentuk persegi panjang 1 × 3."
+  },
+  {
+    "id": "o018",
+    "type": "essay",
+    "topic": "Soal Cerita Non-Rutin",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Kamu memiliki timbangan duduk dua lengan dan empat anak timbangan dengan berat yang kamu tentukan sendiri.\na) Tentukan berat keempat anak timbangan tersebut sehingga kamu dapat mengukur setiap berat bilangan bulat berurutan dari 1 gram hingga 40 gram.\nb) Buktikan bahwa dengan timbangan tersebut kamu bisa mengukur berat 14 gram dan 34 gram. (Ingat: anak timbangan bisa diletakkan di piringan mana saja, termasuk di sisi benda yang ditimbang!).",
+    "hint": "Gunakan sistem Powers of 3 (Balanced Ternary). Karena kamu bisa meletakkan beban di sisi benda (berarti mengurangi) atau di sisi seberang (berarti menambah), setiap anak timbangan memiliki 3 status: kiri (+), kanan (−), atau di luar (0). Deret yang tepat adalah 1, 3, 9, 27.",
+    "answer": "a) Berat anak timbangan: 1 g, 3 g, 9 g, dan 27 g.\nb) 14 g: 27 = Benda + 9 + 3 + 1. 34 g: 27 + 9 + 1 = Benda + 3.",
+    "solution": "a) Berat anak timbangan: 1 g, 3 g, 9 g, dan 27 g.\n\nb) Cara mengukur (benda di sisi kiri):\n• 14 gram: letakkan 27 g di kanan. Letakkan 9 g, 3 g, dan 1 g di kiri (bersama benda). Persamaan: 27 = Benda + 9 + 3 + 1 → Benda = 27 − 13 = 14.\n• 34 gram: letakkan 27 g, 9 g, dan 1 g di kanan. Letakkan 3 g di kiri. Persamaan: 27 + 9 + 1 = Benda + 3 → 37 = Benda + 3 → Benda = 34."
+  }
+]
