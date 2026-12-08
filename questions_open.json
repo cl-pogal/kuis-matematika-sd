@@ -471,5 +471,73 @@
     "hint": "Gunakan Exterior Angle Sum Theorem. Total sudut luar poligon cembung selalu 360°.",
     "answer": "a) 90°, 110°, 120°, 130°, 140°, 150°, 160°\nb) Maksimal 3 sudut lancip.",
     "solution": "a) Total sudut dalam = (7 − 2) × 180° = 900°. Deret 90°, 110°, 120°, 130°, 140°, 150°, 160° berjumlah 900° dan semuanya kelipatan 10°.\n\nb) Sudut dalam lancip (< 90°) berarti sudut luarnya tumpul (> 90°).\nJika poligon memiliki 4 sudut lancip, maka ia punya 4 sudut luar > 90°. Jumlah keempat sudut luar tersebut lebih dari 4 × 90° = 360°. Ini kontradiksi dengan teorema bahwa total sudut luar poligon cembung adalah tepat 360°. Maka maksimal hanya ada 3 sudut lancip.\n(Tambahan: 3 sudut lancip memang mungkin, misalnya sudut dalam 80°, 80°, 80°, 165°, 165°, 165°, 165° yang berjumlah 900°.)"
+  },
+  {
+    "id": "o044",
+    "type": "essay",
+    "topic": "Teori Bilangan & Keterbagian",
+    "competition": "KPM",
+    "grade": "5",
+    "text_id": "Bilangan PESMAT merupakan bilangan 6-angka yang dibentuk dari angka 1, 2, 3, 4, 5, dan 6 (masing-masing tepat satu kali). Huruf yang ditulis berurutan menyatakan angka-angka dalam satu bilangan (misalnya PE = 10P + E). Diketahui:\n• PES adalah kelipatan 6.\n• PE adalah bilangan prima.\n• ESM adalah kelipatan 5.\n• AT adalah kelipatan 16.\nTemukan semua kemungkinan nilai dari PESMAT!",
+    "hint": "Gunakan Systematic Casework (uji kasus secara sistematis). Mulailah dari petunjuk yang paling membatasi:\n1. ESM kelipatan 5 → angka terakhirnya pasti 5 (jadi M = 5).\n2. AT kelipatan 16 → daftarkan kemungkinan 2 digit dari sisa angka.\n3. PE prima → daftarkan 2 digit prima, lalu uji satu per satu untuk mencari S agar PES habis dibagi 6.",
+    "answer": "Ada 4 kemungkinan: 132.564, 234.516, 312.564, dan 432.516.",
+    "solution": "1. Analisis M: karena ESM kelipatan 5, maka M harus 0 atau 5. Karena angka yang tersedia 1-6, maka M = 5.\n\n2. Analisis AT: bilangan 2-digit kelipatan 16 dari angka {1, 2, 3, 4, 6} adalah 16, 32, dan 64.\n\n3. Analisis PE dan PES: karena PES kelipatan 6, maka PES harus bilangan genap (angka S harus genap: 2, 4, atau 6) dan jumlah digitnya habis dibagi 3.\nKemungkinan bilangan prima 2-digit PE dari angka {1, 2, 3, 4, 6} adalah: 13, 23, 31, 41, 43, 61. Mari kita uji:\n• Kasus 1: PE = 13. Sisa angka {2, 4, 6} untuk S. Agar 1 + 3 + S habis dibagi 3, S harus 2. Jadi PES = 132 (valid, 132 ÷ 6 = 22). Sisa angka untuk AT adalah {4, 6} → 64. Tim: 132.564.\n• Kasus 2: PE = 23. Sisa angka {1, 4, 6} untuk S. Agar 2 + 3 + S habis dibagi 3, S harus 4. Jadi PES = 234 (valid, 234 ÷ 6 = 39). Sisa angka untuk AT adalah {1, 6} → 16. Tim: 234.516.\n• Kasus 3: PE = 31. Sisa angka {2, 4, 6} untuk S. Agar 3 + 1 + S habis dibagi 3, S harus 2. Jadi PES = 312 (valid, 312 ÷ 6 = 52). Sisa angka untuk AT adalah {4, 6} → 64. Tim: 312.564.\n• Kasus 4: PE = 43. Sisa angka {1, 2, 6} untuk S. Agar 4 + 3 + S habis dibagi 3, S harus 2. Jadi PES = 432 (valid, 432 ÷ 6 = 72). Sisa angka untuk AT adalah {1, 6} → 16. Tim: 432.516.\n• Kasus 5: PE = 41. Sisa angka {2, 3, 6}. Agar 4 + 1 + S habis dibagi 3, S harus 1, 4, atau 7, dan tidak ada yang tersedia. Tidak ada S yang membuat PES habis dibagi 6.\n• Kasus 6: PE = 61. Sisa angka {2, 3, 4}. S = 2 membuat PES = 612 habis dibagi 6, tetapi sisa angka {3, 4} tidak dapat membentuk AT kelipatan 16 (34 dan 43 bukan kelipatan 16). Kasus ini gugur.\n\nJawaban: ada 4 kemungkinan, yaitu 132.564, 234.516, 312.564, dan 432.516."
+  },
+  {
+    "id": "o045",
+    "type": "sa",
+    "topic": "Bilangan & Operasi",
+    "competition": "KPM",
+    "grade": "5",
+    "text_id": "60% kelereng di sebuah wadah berwarna merah dan sisanya hitam. Setelah ditambahkan 9 kelereng hitam lagi, rasio kelereng merah dan hitam menjadi 4:3. Berapa banyak kelereng hitam sekarang?",
+    "hint": "Gunakan variabel (misal x) untuk merepresentasikan rasio awal. Jumlah kelereng merah tidak berubah, hanya kelereng hitam yang bertambah. Gunakan perbandingan baru untuk membuat persamaan.",
+    "answer": "81 kelereng hitam",
+    "solution": "1. Rasio awal: Merah = 60%, Hitam = 40%. Perbandingan Merah : Hitam = 60 : 40 = 3 : 2. Misalkan jumlah kelereng merah = 3x dan kelereng hitam = 2x.\n\n2. Saat ditambah: kelereng hitam ditambah 9 menjadi 2x + 9. Kelereng merah tetap 3x. Rasio baru Merah : Hitam = 4 : 3, sehingga\n3x / (2x + 9) = 4 / 3\n\n3. Penyelesaian:\n3(3x) = 4(2x + 9)\n9x = 8x + 36\nx = 36\n\n4. Jumlah hitam sekarang: 2x + 9 = 2(36) + 9 = 72 + 9 = 81.\n(Pemeriksaan: merah = 108, hitam = 81, rasio 108 : 81 = 4 : 3.)"
+  },
+  {
+    "id": "o046",
+    "type": "sa",
+    "topic": "Kecepatan, Jarak & Waktu",
+    "competition": "KPM",
+    "grade": "5",
+    "text_id": "Pak Ahmad bepergian dari kota B ke D (jarak 420 km) melewati kota C. Jarak B ke C adalah 1/5 dari jarak C ke D. Jalan tol membentang dari titik tengah B-C hingga titik tengah C-D. Pak Ahmad masuk tol pukul 08.00 dan keluar pukul 12.00. Jalan tol yang macet sepanjang 70 km ditempuh dengan kecepatan 35 km/jam. Berapa kecepatan rata-rata Pak Ahmad di jalan tol yang tidak macet?",
+    "hint": "1. Cari panjang rute B-C dan C-D.\n2. Cari panjang jalan tol (jarak dari titik tengah B-C ke titik tengah C-D).\n3. Hitung sisa waktu setelah dikurangi waktu macet, lalu bagi dengan sisa jarak.",
+    "answer": "70 km/jam",
+    "solution": "1. Mencari jarak: BC + CD = 420 dan BC = 1/5 CD.\n(1/5)CD + CD = 420 → (6/5)CD = 420\nCD = 420 × 5/6 = 350 km\nBC = 420 − 350 = 70 km\n\n2. Panjang jalan tol: tol membentang dari tengah BC ke tengah CD.\nPanjang tol = 1/2 BC + 1/2 CD = 1/2 (70) + 1/2 (350) = 35 + 175 = 210 km.\n\n3. Waktu & kecepatan:\nTotal waktu di tol = 08.00 s.d. 12.00 = 4 jam.\nWaktu macet = 70 km / 35 km/jam = 2 jam.\nJarak tidak macet = 210 − 70 = 140 km.\nWaktu tidak macet = 4 − 2 = 2 jam.\nKecepatan = 140 km / 2 jam = 70 km/jam."
+  },
+  {
+    "id": "o047",
+    "type": "sa",
+    "topic": "Aljabar & Pola",
+    "competition": "KPM",
+    "grade": "5",
+    "text_id": "Perhatikan barisan: 1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 0, 1, 1, 1, 2, ...\nBerapakah jumlah dari angka ke-50 dan angka ke-101 pada barisan tersebut?",
+    "hint": "Barisan ini dibentuk dari menyambung bilangan asli (123456789101112...). Kelompokkan berdasarkan jumlah digit: kelompok 1-digit (1-9), kelompok 2-digit (10-99), dst. Kurangi posisi yang dicari dengan panjang kelompok sebelumnya.",
+    "answer": "8",
+    "solution": "1. Pola dasar:\n• Angka 1-digit (1 s.d. 9) memakan 9 posisi.\n• Angka 2-digit (10 s.d. 99) berjumlah 90 bilangan, memakan 90 × 2 = 180 posisi.\n\n2. Mencari angka ke-50:\nPosisi 50 berada di kelompok 2-digit. Kurangi 9 posisi awal: 50 − 9 = 41.\nBagi dengan 2 digit per bilangan: 41 ÷ 2 = 20 sisa 1.\nArtinya, ini adalah digit ke-1 dari bilangan 2-digit ke-21.\nBilangan ke-21 = 10 + 21 − 1 = 30. Digit pertamanya adalah 3.\n\n3. Mencari angka ke-101:\nKurangi 9 posisi awal: 101 − 9 = 92.\nBagi dengan 2 digit per bilangan: 92 ÷ 2 = 46 sisa 0.\nSisa 0 berarti ini adalah digit ke-2 (digit terakhir) dari bilangan 2-digit ke-46.\nBilangan ke-46 = 10 + 46 − 1 = 55. Digit keduanya adalah 5.\n\n4. Jumlah: 3 + 5 = 8."
+  },
+  {
+    "id": "o048",
+    "type": "essay",
+    "topic": "Geometri",
+    "competition": "KPM",
+    "grade": "5",
+    "text": "The length of AG is the same as the length of GO. The length OF is the greatest common factor of 2212 and 2219. O is the center of the circle. AB is parallel to OC. Comparison of OF and FC is 1 : 3. AO is parallel to BC. The ratio of DB and the distance between point B to the OC line is 1 : 2.\nA. What is the area of the circle with the radius OF?\nB. What is the area of the ABCO parallelogram?\nC. What is the area of the DBCOE form?",
+    "text_id": "Panjang AG sama dengan panjang GO. Panjang OF adalah faktor persekutuan terbesar dari 2212 dan 2219. O adalah pusat lingkaran. AB sejajar dengan OC. Perbandingan OF dan FC adalah 1 : 3. AO sejajar dengan BC. Perbandingan DB dan jarak titik B ke garis OC adalah 1 : 2.\nA. Berapakah luas lingkaran dengan jari-jari OF?\nB. Berapakah luas jajar genjang ABCO?\nC. Berapakah luas bangun DBCOE?",
+    "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 801 495'><circle cx='234.00' cy='324.00' r='126.00' fill='none' stroke='#111111' stroke-width='2'/><polygon points='57.64,144.00 561.64,144.00 738.00,324.00 234.00,324.00' fill='none' stroke='#111111' stroke-width='2' stroke-linejoin='round'/><polyline points='345.64,144.00 561.64,54.00 561.64,144.00' fill='none' stroke='#111111' stroke-width='2' stroke-linejoin='round'/><polyline points='547.24,144.00 547.24,129.60 561.64,129.60' fill='none' stroke='#111111' stroke-width='1.5'/><line x1='107.51' y1='183.33' x2='95.94' y2='194.67' stroke='#111111' stroke-width='1.8' stroke-linecap='round'/><line x1='195.69' y1='273.33' x2='184.12' y2='284.67' stroke='#111111' stroke-width='1.8' stroke-linecap='round'/><circle cx='234.00' cy='324.00' r='3.2' fill='#111111'/><circle cx='360.00' cy='324.00' r='3.2' fill='#111111'/><circle cx='145.82' cy='234.00' r='3.2' fill='#111111'/><circle cx='57.64' cy='144.00' r='3.2' fill='#111111'/><circle cx='345.64' cy='144.00' r='3.2' fill='#111111'/><circle cx='561.64' cy='144.00' r='3.2' fill='#111111'/><circle cx='561.64' cy='54.00' r='3.2' fill='#111111'/><circle cx='738.00' cy='324.00' r='3.2' fill='#111111'/><g font-family='Arial, Helvetica, sans-serif' font-size='20' fill='#111111'><text x='39.64' y='149.00'>A</text><text x='125.82' y='239.00'>G</text><text x='228.00' y='346.00'>O</text><text x='366.00' y='344.00'>F</text><text x='748.00' y='330.00'>C</text><text x='571.64' y='149.00'>B</text><text x='340.64' y='134.00'>E</text><text x='556.64' y='44.00'>D</text><text x='421.64' y='87.00'>13 cm</text><text x='571.64' y='104.00'>5 cm</text></g></svg>",
+    "hint": "Bagian A: Gunakan Algoritma Euclid untuk mencari FPB dari 2212 dan 2219 guna mendapatkan jari-jari OF.\nBagian B: Cari panjang alas jajar genjang (OC) menggunakan perbandingan OF : FC. Cari tinggi jajar genjang menggunakan perbandingan DB : tinggi = 1 : 2.\nBagian C: Gunakan strategi Penambahan dan Pengurangan Bidang. Luas bangun DBCOE = Luas Jajar Genjang ABCO dikurangi Luas Segitiga AEO, lalu ditambah Luas Segitiga DBE. Gunakan Teorema Pythagoras untuk mencari panjang EB.",
+    "answer": "A. 154 cm² (dengan π = 22/7)\nB. 280 cm²\nC. 230 cm²",
+    "solution": "Langkah 1: Mencari nilai OF dan jari-jari lingkaran\n• Mencari FPB(2212, 2219) dengan Algoritma Euclid: 2219 − 2212 = 7. Karena 2212 ÷ 7 = 316 (habis), maka FPB-nya adalah 7.\n• Jadi, jari-jari lingkaran r = OF = 7 cm.\n\nA. Luas lingkaran\nLuas = πr² = 22/7 × 7² = 22 × 7 = 154 cm².\n\nB. Luas jajar genjang ABCO\n• Mencari alas (OC): diketahui OF : FC = 1 : 3. Karena OF = 7, maka FC = 3 × 7 = 21 cm. OC = OF + FC = 7 + 21 = 28 cm.\n• Mencari tinggi (h): diketahui perbandingan DB dengan jarak B ke OC (tinggi jajar genjang) adalah 1 : 2. Karena DB = 5, maka tinggi h = 5 × 2 = 10 cm.\n• Luas = alas × tinggi = 28 × 10 = 280 cm².\n\nC. Luas bangun DBCOE\n• Mencari panjang EB (Pythagoras): segitiga DBE siku-siku di B. EB = √(DE² − DB²) = √(13² − 5²) = √(169 − 25) = √144 = 12 cm.\n• Mencari panjang AE: karena ABCO jajar genjang, AB = OC = 28 cm. AE = AB − EB = 28 − 12 = 16 cm.\n• Luas segitiga AEO = ½ × alas × tinggi = ½ × 16 × 10 = 80 cm².\n• Luas segitiga DBE = ½ × DB × EB = ½ × 5 × 12 = 30 cm².\n• Total luas DBCOE = Luas ABCO − Luas AEO + Luas DBE = 280 − 80 + 30 = 230 cm²."
+  },
+  {
+    "id": "o049",
+    "type": "sa",
+    "topic": "Teori Bilangan & Keterbagian",
+    "competition": "KPM",
+    "grade": "5",
+    "text_id": "Tentukan angka (digit) satuan dari hasil penjumlahan berikut:\n1⁵ + 2⁹ + 3¹³ + 4¹⁷ + 5²¹ + 6²⁵ + 7²⁹ + 8³³",
+    "hint": "Digit satuan dari bilangan berpangkat memiliki siklus perulangan maksimal 4. Perhatikan pola pangkatnya (5, 9, 13, 17, ...). Jika semua pangkat berbentuk 4k + 1, maka digit satuan setiap bilangan berpangkat tersebut akan sama persis dengan digit satuan basisnya (pangkat 1).",
+    "answer": "6",
+    "solution": "1. Perhatikan deret pangkatnya: 5, 9, 13, 17, 21, 25, 29, 33. Jika kita kurangi dengan 1, semuanya habis dibagi 4. Artinya, semua pangkat berbentuk 4k + 1:\n• 5 = 4(1) + 1\n• 9 = 4(2) + 1\n• dan seterusnya.\n\n2. Karena digit satuan berulang setiap kelipatan 4, maka untuk setiap suku n^(4k+1), digit satuannya sama dengan n¹ (basis aslinya):\n• 1⁵ ≡ 1 (mod 10)\n• 2⁹ ≡ 2¹ ≡ 2 (mod 10)\n• 3¹³ ≡ 3¹ ≡ 3 (mod 10)\n• 4¹⁷ ≡ 4¹ ≡ 4 (mod 10)\n• 5²¹ ≡ 5¹ ≡ 5 (mod 10)\n• 6²⁵ ≡ 6¹ ≡ 6 (mod 10)\n• 7²⁹ ≡ 7¹ ≡ 7 (mod 10)\n• 8³³ ≡ 8¹ ≡ 8 (mod 10)\n\n3. Jumlahkan semua digit satuannya: 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36.\n\n4. Digit satuan dari 36 adalah 6."
   }
 ]
