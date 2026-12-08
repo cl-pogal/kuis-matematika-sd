@@ -2,7 +2,7 @@
   {
     "id": "o001",
     "type": "essay",
-    "topic": "Bilangan dan Operasi",
+    "topic": "Bilangan & Operasi",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Tentukan bilangan asli terkecil yang jika dibagi 3 bersisa 2, dibagi 4 bersisa 3, dibagi 5 bersisa 4, dan dibagi 6 bersisa 5. Jelaskan langkah-langkahmu!",
@@ -13,7 +13,7 @@
   {
     "id": "o002",
     "type": "essay",
-    "topic": "Aljabar dan Pola",
+    "topic": "Aljabar & Pola",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Perhatikan pola bilangan berikut:\n1, 3, 6, 10, 15, ...\na) Tentukan dua suku berikutnya.\nb) Temukan rumus suku ke-n dari pola tersebut.\nc) Tentukan suku ke-20.",
@@ -24,7 +24,7 @@
   {
     "id": "o003",
     "type": "essay",
-    "topic": "Geometri dan Pengukuran",
+    "topic": "Geometri",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Sebuah taman berbentuk persegi panjang berukuran 20 m × 15 m. Di sekeliling taman akan dibuat jalan setapak dengan lebar yang sama x meter (jalan berada di luar taman). Jika luas total jalan setapak adalah 246 m², tentukan lebar jalan tersebut. Jelaskan caranya!",
@@ -35,7 +35,7 @@
   {
     "id": "o004",
     "type": "essay",
-    "topic": "Data, Statistika, dan Peluang",
+    "topic": "Data, Statistika & Peluang",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Nilai ulangan matematika 9 siswa adalah:\n7, 8, 6, 9, 8, 10, 7, 8, 5.\na) Tentukan mean (rata-rata), median, dan modus.\nb) Jika satu siswa lagi mengikuti ulangan dan mendapat nilai x, rata-rata 10 siswa menjadi 8. Tentukan x.\nc) Dari data 10 siswa tersebut, jika dipilih satu siswa secara acak, berapa peluang terpilih siswa dengan nilai di atas rata-rata?",
@@ -46,7 +46,7 @@
   {
     "id": "o005",
     "type": "essay",
-    "topic": "Bilangan dan Operasi",
+    "topic": "Bilangan & Operasi",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Gunakan angka 2, 3, 5, dan 7 masing-masing tepat satu kali, bersama operasi +, −, ×, ÷ dan tanda kurung.\na) Tuliskan tiga ekspresi berbeda yang hasilnya bilangan bulat genap.\nb) Tuliskan dua ekspresi berbeda yang hasilnya bilangan bulat ganjil.\nc) Dari semua ekspresimu di (a) dan (b), apakah ada yang hasilnya sama? Tunjukkan.",
@@ -57,7 +57,7 @@
   {
     "id": "o006",
     "type": "essay",
-    "topic": "Aljabar dan Pola",
+    "topic": "Aljabar & Pola",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Perhatikan pola batang korek api:\n• Bangun 1: 4 batang (1 persegi)\n• Bangun 2: 7 batang (2 persegi berdampingan)\n• Bangun 3: 10 batang (3 persegi berdampingan)\na) Tentukan banyak batang bangun ke-10 dengan dua cara berbeda.\nb) Tuliskan rumus umum bangun ke-n dan jelaskan alasanmu.\nc) Apakah mungkin suatu bangun memerlukan tepat 100 batang? Jelaskan.",
@@ -68,7 +68,7 @@
   {
     "id": "o007",
     "type": "essay",
-    "topic": "Geometri dan Pengukuran",
+    "topic": "Geometri",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Kamu memiliki tali sepanjang 24 cm. Kamu boleh membentuk persegi atau persegi panjang dengan panjang sisi bilangan bulat (dalam cm), dan kelilingnya harus tepat 24 cm.\na) Tuliskan tiga persegi panjang berbeda (termasuk persegi bila ada) yang kelilingnya 24 cm, lalu hitung luas masing-masing.\nb) Bangun manakah di antara jawabanmu yang luasnya terbesar? Berapa luasnya?\nc) Adakah dua bangun berbeda yang luasnya sama? Tunjukkan, atau jelaskan mengapa tidak ada.",
@@ -79,7 +79,7 @@
   {
     "id": "o008",
     "type": "essay",
-    "topic": "Data, Statistika, dan Peluang",
+    "topic": "Data, Statistika & Peluang",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Dalam kotak terdapat bola bernomor 1 sampai 10. Satu bola diambil acak.\na) Buatlah dua aturan berbeda sehingga peluang menang = 1/2. Jelaskan.\nb) Buatlah satu aturan dengan peluang menang < 1/2 dan satu aturan dengan peluang menang > 1/2.\nc) Adakah aturan yang membuat peluang menang tepat 3/5? Jika ada, tuliskan; jika tidak, jelaskan.",
@@ -90,7 +90,7 @@
   {
     "id": "o009",
     "type": "essay",
-    "topic": "Bilangan dan Operasi",
+    "topic": "Bilangan & Operasi",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Kalkulatormu rusak! Tombol angka 2, 5, dan tombol operasi + (tambah) tidak bisa ditekan. Kamu harus membuat kalkulator menampilkan angka 240.\na) Tunjukkan tiga cara yang benar-benar berbeda untuk mendapatkan angka 240!\nb) Tantangan: Bisakah kamu menemukan cara yang menggunakan setidaknya dua operasi hitung berbeda (misalnya perkalian dan pengurangan)? Tunjukkan!",
@@ -101,7 +101,7 @@
   {
     "id": "o010",
     "type": "essay",
-    "topic": "Pecahan, Rasio, atau Persen",
+    "topic": "Bilangan & Operasi",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Kamu sedang membuat adonan camilan dari kacang, kismis, dan cokelat bubuk.\na) Tentukan persentase (atau pecahan) untuk setiap bahan sehingga total seluruh adonan tepat 100%.\nb) Syaratnya: porsi kacang harus lebih banyak daripada kismis, dan porsi cokelat harus lebih sedikit daripada kismis.\nc) Jika kamu ingin membuat adonan sebanyak 2 kg, berapa gram berat masing-masing bahan yang kamu butuhkan? Tunjukkan perhitunganmu!",
@@ -112,7 +112,7 @@
   {
     "id": "o011",
     "type": "essay",
-    "topic": "Geometri dan Pengukuran",
+    "topic": "Geometri",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Kamu memiliki pagar sepanjang 36 meter untuk membangun kebun sayur berbentuk persegi panjang (panjang dan lebarnya harus bilangan bulat dalam meter).\na) Gambarkan atau jelaskan setidaknya tiga persegi panjang berbeda yang bisa kamu buat menggunakan seluruh pagar 36 meter tersebut.\nb) Hitung luas dari masing-masing kebun tersebut!\nc) Bentuk kebun manakah yang akan kamu rekomendasikan kepada petani? Mengapa?",
@@ -123,7 +123,7 @@
   {
     "id": "o012",
     "type": "essay",
-    "topic": "Aljabar dan Pola",
+    "topic": "Aljabar & Pola",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Saat kamu memasukkan angka 3 ke dalam sebuah mesin fungsi, angka 11 akan keluar.\na) Ciptakan sebuah aturan dua langkah untuk mesin tersebut (contoh langkah: mengalikan, lalu menjumlahkan).\nb) Dengan aturan buatanmu, tentukan angka yang keluar jika kamu memasukkan angka 5, 10, dan 0!\nc) Ciptakan aturan dua langkah lain yang benar-benar berbeda, tetapi juga mengubah angka 3 menjadi 11. Tunjukkan hasil keluaran untuk angka 5, 10, dan 0 berdasarkan aturan barumu!",
@@ -134,7 +134,7 @@
   {
     "id": "o013",
     "type": "essay",
-    "topic": "Soal Cerita dan Uang",
+    "topic": "Bilangan & Operasi",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Kamu ditugaskan membeli camilan dan minuman untuk 15 siswa dengan anggaran maksimal Rp150.000.\na) Buatlah daftar belanja dengan harga yang realistis untuk setidaknya tiga jenis barang (misalnya: makanan ringan, kue, dan air mineral).\nb) Tunjukkan total biaya belanjaanmu dan berapa banyak uang kembalian yang tersisa!\nc) Jelaskan bagaimana kamu memastikan setiap siswa mendapatkan porsi bagian yang adil (sama rata) tanpa melebihi anggaran!",
@@ -145,7 +145,7 @@
   {
     "id": "o014",
     "type": "essay",
-    "topic": "Teori Bilangan & Digit",
+    "topic": "Teori Bilangan & Keterbagian",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Bilangan palindrom adalah bilangan yang dibaca sama dari depan maupun belakang (seperti 141 atau 3883). Sebuah bilangan berubah menjadi palindrom melalui proses: balik angkanya, lalu jumlahkan dengan angka aslinya (misal: 19 + 91 = 110).\na) Tentukan tiga bilangan dua digit berbeda yang menjadi palindrom dalam tepat dua langkah.\nb) Bisakah kamu membuktikan bahwa bilangan 79 membutuhkan tepat enam langkah untuk menjadi palindrom? Tunjukkan proses perhitungannya secara berurutan!",
@@ -167,7 +167,7 @@
   {
     "id": "o016",
     "type": "essay",
-    "topic": "Penalaran Spasial & Geometri",
+    "topic": "Penalaran Spasial",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Bayangkan kamu memiliki kubus kayu padat berukuran 3 × 3 × 3 yang terdiri dari 27 kubus satuan kecil 1 × 1 × 1. Seluruh permukaan luar kubus besar dicat biru (Luas awal = 54 satuan luas).\na) Jika kamu ingin melepas tepat 4 kubus satuan sehingga bentuk yang tersisa memiliki luas permukaan total maksimal, kubus bagian mana sajakah yang harus kamu lepas? Jelaskan alasannya!\nb) Hitunglah luas permukaan baru dari desain maksimal tersebut!\nc) Tunjukkan satu desain alternatif lain dengan melepas 4 kubus yang menghasilkan luas permukaan berbeda (tetap lebih besar dari 54).",
@@ -178,7 +178,7 @@
   {
     "id": "o017",
     "type": "essay",
-    "topic": "Pola & Barisan",
+    "topic": "Aljabar & Pola",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Sebuah pola tangga dibangun menggunakan ubin persegi:\n• Langkah 1 = 1 ubin, Langkah 2 = 3 ubin, Langkah 3 = 6 ubin (kolom berisi 1, 2, 3).\na) Berapa banyak ubin yang dibutuhkan untuk Langkah 10? Tunjukkan dua cara berbeda (metode pasangan angka dan metode visual) tanpa menggambar satu per satu!\nb) Jika kamu memiliki 100 ubin, berapakah tangga lengkap tertinggi yang bisa kamu bangun?\nc) Dari sisa ubin di poin (b), sebutkan tiga bentuk bangun datar berbeda yang bisa kamu buat menggunakan seluruh sisa ubin tersebut!",
@@ -189,7 +189,7 @@
   {
     "id": "o018",
     "type": "essay",
-    "topic": "Soal Cerita Non-Rutin",
+    "topic": "Kombinatorika & Logika",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Kamu memiliki timbangan duduk dua lengan dan empat anak timbangan dengan berat yang kamu tentukan sendiri.\na) Tentukan berat keempat anak timbangan tersebut sehingga kamu dapat mengukur setiap berat bilangan bulat berurutan dari 1 gram hingga 40 gram.\nb) Buktikan bahwa dengan timbangan tersebut kamu bisa mengukur berat 14 gram dan 34 gram. (Ingat: anak timbangan bisa diletakkan di piringan mana saja, termasuk di sisi benda yang ditimbang!).",
@@ -200,7 +200,7 @@
   {
     "id": "o019",
     "type": "essay",
-    "topic": "Aturan Keterbagian",
+    "topic": "Teori Bilangan & Keterbagian",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Perhatikan bilangan 6-digit 4A7,2B6 (A dan B adalah digit 0-9).\na) Temukan tiga pasangan berbeda (A, B) yang membuat bilangan tersebut habis dibagi 12.\nb) Jelaskan strategi memecah aturan keterbagian yang kamu gunakan (tanpa pembagian bersusun)!\nc) Tantangan: Berapa total pasangan (A, B) yang memenuhi syarat? Tunjukkan cara menghitungnya secara sistematis!",
@@ -211,7 +211,7 @@
   {
     "id": "o020",
     "type": "essay",
-    "topic": "Geometri & Sudut",
+    "topic": "Geometri",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "a) Gambarkan/deskripsikan sebuah segi lima (pentagon) yang kelima sudut dalamnya adalah bilangan bulat berbeda. Jelaskan bagaimana kamu tahu jumlahnya benar!\nb) Dapatkah kamu merancang segi lima yang memiliki tiga sudut siku-siku (90°)? Jika bisa, berikan set kelima sudutnya!",
@@ -233,7 +233,7 @@
   {
     "id": "o022",
     "type": "essay",
-    "topic": "Sudut Jam & Geometri",
+    "topic": "Geometri",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "a) Temukan dua waktu di mana jarum jam dan menit membentuk sudut tepat 90° dan bukan pada angka jam bulat (contoh: bukan 03.00). Tunjukkan perhitunganmu!\nb) Tantangan: Antara pukul 12.00 siang dan 12.00 malam, berapa kali kedua jarum membentuk sudut 90°? Jelaskan!",
@@ -244,7 +244,7 @@
   {
     "id": "o023",
     "type": "essay",
-    "topic": "Keterbagian & Teka-teki Bilangan",
+    "topic": "Teori Bilangan & Keterbagian",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Bilangan misteri < 200. Jika dibagi 3 sisa 2. Jika dibagi 4 sisa 3.\na) Temukan semua kemungkinan bilangan yang memenuhi kedua syarat tersebut!\nb) Tambahkan satu petunjuk sisa ketiga (misal dibagi 5 atau 7) sehingga hanya tersisa tepat satu bilangan misteri. Sebutkan bilangan tersebut!",
@@ -266,7 +266,7 @@
   {
     "id": "o025",
     "type": "sa",
-    "topic": "Barisan & Pola",
+    "topic": "Aljabar & Pola",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Pola ubin: Langkah 1 = 1 ubin, Langkah 2 = 3 ubin, Langkah 3 = 6 ubin. Berapa total ubin untuk Langkah 15?",
@@ -277,7 +277,7 @@
   {
     "id": "o026",
     "type": "sa",
-    "topic": "Geometri & Sudut",
+    "topic": "Geometri",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Segi enam memiliki 4 sudut: 110°, 125°, 130°, 145°. Jika 2 sudut sisanya sama besar, berapa besar masing-masing?",
@@ -310,7 +310,7 @@
   {
     "id": "o029",
     "type": "essay",
-    "topic": "Logika Sisa",
+    "topic": "Teori Bilangan & Keterbagian",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Bilangan rahasia antara 100-300. Dibagi 5 sisa 4, dibagi 6 sisa 5.\na) Daftarkan semua kemungkinan!\nb) Tambahkan 1 petunjuk agar tersisa tepat 1 bilangan!",
@@ -321,7 +321,7 @@
   {
     "id": "o030",
     "type": "essay",
-    "topic": "Strategi Timbangan",
+    "topic": "Kombinatorika & Logika",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Kamu punya timbangan 2 lengan dan 3 anak timbangan.\na) Pilih berat anak timbangan agar bisa mengukur 1 g sampai 13 g!\nb) Tunjukkan cara mengukur 5 g, 8 g, 11 g!",
@@ -332,7 +332,7 @@
   {
     "id": "o031",
     "type": "essay",
-    "topic": "Kombinatorika Sistematis",
+    "topic": "Kombinatorika & Logika",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "5 finalis (Ayu, Bima, Cici, Dani, Eka) untuk 3 posisi. Syarat: Bima & Cici harus berdua atau tidak sama sekali. Dani menolak jika Eka dipilih. Temukan semua tim valid!",
@@ -343,7 +343,7 @@
   {
     "id": "o032",
     "type": "essay",
-    "topic": "Geometri Jam",
+    "topic": "Geometri",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "Temukan dua waktu antara pukul 4:00 dan 7:00 saat jarum jam dan jarum menit membentuk sudut tepat 90°!",
@@ -354,12 +354,122 @@
   {
     "id": "o033",
     "type": "essay",
-    "topic": "Desain Poligon",
+    "topic": "Geometri",
     "competition": "sample",
     "grade": "elementary",
     "text_id": "a) Rancang dua segi empat yang semua sudutnya kelipatan 15° dan semuanya berbeda!\nb) Bisakah segi empat punya 3 sudut tumpul (> 90°)?",
     "hint": "Total sudut 360°. Bagi semuanya dengan 15 (menjadi 24 unit). Pilih 4 angka berbeda yang berjumlah 24, lalu kalikan dengan 15. Untuk 3 sudut tumpul, buat 3 sudut > 90° (misal 100°) dan pastikan sisanya kurang dari 180°.",
     "answer": "a) Desain 1: 45°, 75°, 105°, 135° (total 360°). Desain 2: 60°, 75°, 105°, 120° (total 360°).\nb) Bisa. Contoh sudutnya: 100°, 100°, 100°, 60°.",
     "solution": "a) 360° ÷ 15° = 24 unit. Pilih 4 angka berbeda yang berjumlah 24, lalu kalikan dengan 15:\n• Desain 1: 3 + 5 + 7 + 9 = 24 → 45°, 75°, 105°, 135° (total 360°).\n• Desain 2: 4 + 5 + 7 + 8 = 24 → 60°, 75°, 105°, 120° (total 360°).\n\nb) Bisa. Contoh: 100°, 100°, 100°, 60°. Jumlahnya 360° dan setiap sudut kurang dari 180°."
+  },
+  {
+    "id": "o034",
+    "type": "sa",
+    "topic": "Teori Bilangan & Keterbagian",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Temukan bilangan 6-digit terkecil berbentuk 3A5,7B2 yang habis dibagi 36 (dengan A ≠ B).",
+    "hint": "Gunakan aturan faktor koprima: 36 = 4 × 9. Untuk mencari nilai terkecil, prioritaskan nilai place value tertinggi (digit A) sekecil mungkin.",
+    "answer": "A = 0, B = 1 (bilangan 305.712)",
+    "solution": "Aturan bagi 9: jumlah digit harus habis dibagi 9.\nS = 3 + A + 5 + 7 + B + 2 = 17 + A + B.\nUji A = 0 (terkecil). Maka 17 + B harus kelipatan 9. Nilai terkecil yang memenuhi adalah B = 1 (karena 17 + 1 = 18).\n\nAturan bagi 4: dua digit terakhir (B2) harus habis dibagi 4. Dengan B = 1, angka 12 ÷ 4 = 3 (valid).\n\nKarena A ≠ B (0 ≠ 1), maka desain A = 0, B = 1 sah."
+  },
+  {
+    "id": "o035",
+    "type": "sa",
+    "topic": "Kombinatorika & Logika",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Berapa banyak bilangan 3-digit yang jumlah digit-digitnya 10, dan tidak ada digit 0?",
+    "hint": "Lakukan Casework (mendaftar) berdasarkan digit ratusan. Syaratnya adalah a + b + c = 10 dengan 1 ≤ a, b, c ≤ 8. Perhatikan bahwa batas atas 8 secara otomatis terpenuhi karena total hanya 10.",
+    "answer": "36 bilangan",
+    "solution": "Casework: jika digit ratusan a = 1, sisa 9 (8 cara). Jika a = 2, sisa 8 (7 cara). Terus berlanjut hingga a = 8, sisa 2 (1 cara). Deret: 8 + 7 + ... + 2 + 1 = 36.\n\nStars and Bars: C(10 − 1, 3 − 1) = C(9, 2) = 36. (Syarat a, b, c ≤ 8 aman karena total maksimal hanya 10.)"
+  },
+  {
+    "id": "o036",
+    "type": "sa",
+    "topic": "Geometri",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Persegi ABCD sisi 12 cm. M titik tengah AB, N titik tengah BC. Berapa luas segitiga DMN?",
+    "hint": "Gunakan Complementary Area (Subtraction). Luas DMN = Luas Persegi − Luas 3 segitiga siku-siku.",
+    "answer": "54 cm²",
+    "solution": "Luas ABCD = 12 × 12 = 144.\nAM = MB = BN = NC = 6.\nLuas △DAM = ½ × 12 × 6 = 36.\nLuas △DCN = ½ × 12 × 6 = 36.\nLuas △MBN = ½ × 6 × 6 = 18.\nLuas △DMN = 144 − (36 + 36 + 18) = 54."
+  },
+  {
+    "id": "o037",
+    "type": "sa",
+    "topic": "Kecepatan, Jarak & Waktu",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Kereta ekspres (180 m, 90 km/jam) dan kereta barang (220 m, 54 km/jam) berlawanan arah. Berapa detik hingga ujung belakang terpisah?",
+    "hint": "Kecepatan relatif untuk arah berlawanan adalah V₁ + V₂. Konversi satuan km/jam ke m/s dengan mengalikan 1000/3600 = 5/18.",
+    "answer": "10 detik",
+    "solution": "Waktu dihitung sejak ujung depan kedua kereta bertemu sampai ujung belakangnya terpisah.\nTotal jarak (d) = 180 + 220 = 400 m.\nKecepatan relatif (V_rel) = 90 + 54 = 144 km/jam.\nKonversi: V_rel = 144 × 5/18 = 8 × 5 = 40 m/s.\nWaktu (t) = d ÷ V_rel = 400 ÷ 40 = 10 detik."
+  },
+  {
+    "id": "o038",
+    "type": "sa",
+    "topic": "Penalaran Spasial",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Balok 4 × 5 × 6 cm dicat biru, dipotong jadi kubus 1 × 1 × 1. Berapa kubus dengan 0 sisi cat?",
+    "hint": "Gunakan rumus Interior Core. Kubus tanpa cat berada di bagian dalam, kurangi setiap dimensi dengan 2.",
+    "answer": "24 kubus",
+    "solution": "Dimensi inti dalam (P × L × T) = (4 − 2) × (5 − 2) × (6 − 2) = 2 × 3 × 4 = 24."
+  },
+  {
+    "id": "o039",
+    "type": "essay",
+    "topic": "Teori Bilangan & Keterbagian",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Bilangan N < 500. Jika N ÷ 4 sisa 3, N ÷ 5 sisa 4, N ÷ 7 sisa 2. Temukan semua N!",
+    "hint": "Gunakan sifat \"Kurang 1 dari Kelipatan\" untuk dua syarat pertama, lalu gunakan KPK untuk mencari pola berulangnya.",
+    "answer": "79, 219, 359, 499",
+    "solution": "Syarat 1 & 2: N ≡ 3 (mod 4) dan N ≡ 4 (mod 5).\nIni berarti N + 1 habis dibagi 4 dan 5. Maka N + 1 = KPK(4, 5) × k = 20k.\nSehingga N = 20k − 1 (deret: 19, 39, 59, 79, ...).\n\nSyarat 3: N ≡ 2 (mod 7). Uji deret, ditemukan 79 ≡ 2 (mod 7) (karena 79 = 7(11) + 2).\nKPK dari 4, 5, dan 7 adalah 140. Jadi solusinya berulang setiap +140.\nN = 79, 79 + 140 = 219, 219 + 140 = 359, 359 + 140 = 499. (Berikutnya 639, sudah lebih dari 500.)"
+  },
+  {
+    "id": "o040",
+    "type": "essay",
+    "topic": "Kombinatorika & Logika",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Papan tulis berisi 1-10 (tanpa 6). Hapus a, b tulis |a − b|. Buktikan apakah akhirnya bisa 0?",
+    "hint": "Gunakan Parity Invariant (Invarian Paritas). Perhatikan perubahan total jumlah angka di papan tulis di setiap langkah.",
+    "answer": "Tidak bisa 0 (hasil akhir harus selalu ganjil).",
+    "solution": "Jumlah awal S = 1 + 2 + ... + 10 − 6 = 55 − 6 = 49 (ganjil).\nSetiap langkah, a dan b dihapus, diganti |a − b|. Perubahan total jumlah: ΔS = |a − b| − (a + b).\nNilai (a + b) dan |a − b| selalu memiliki paritas yang sama (sama-sama genap atau sama-sama ganjil). Maka selisihnya, ΔS, selalu bilangan genap (khususnya −2 min(a, b)).\nKarena S_awal ganjil dan setiap langkah dikurangi bilangan genap, S_akhir harus tetap ganjil. Angka 0 adalah genap, sehingga mustahil."
+  },
+  {
+    "id": "o041",
+    "type": "essay",
+    "topic": "Kombinatorika & Logika",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Sebuah tas berisi bola: 10 merah, 12 biru, 15 hijau, 8 kuning.\na) Minimal ambil berapa agar dapat 6 bola berwarna sama?\nb) Minimal ambil berapa agar dapat 4 bola dari setiap warna?",
+    "hint": "Gunakan Worst-Case Scenario.\na) Asumsikan kita menghindari dapat 6 bola berwarna sama.\nb) Asumsikan kita menghindari dapat 4 bola kuning dengan mengambil semua warna lain sebanyak mungkin.",
+    "answer": "a) 21\nb) 41",
+    "solution": "a) Maksimal bola yang bisa diambil tanpa mendapat 6 bola berwarna sama = 5 × 4 warna = 20. Bola ke-21 dijamin melengkapi 6 bola berwarna sama.\n\nb) Skenario terburuk: kosongkan 3 tumpukan terbesar (hijau + biru + merah) = 15 + 12 + 10 = 37 bola. Saat ini kita belum punya 4 kuning. Sisa bola di tas hanya kuning, ambil 4 lagi. Total = 37 + 4 = 41."
+  },
+  {
+    "id": "o042",
+    "type": "essay",
+    "topic": "Geometri",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Pukul berapa tepatnya antara 2:00 dan 3:00 kedua jarum membentuk sudut 180°?",
+    "hint": "Hitung sudut yang harus dikejar oleh jarum menit dari posisi awalnya di jam 2:00.",
+    "answer": "Pukul 2:43 7/11",
+    "solution": "Pukul 2:00, jarum jam berada di 2 × 30° = 60°.\nUntuk membentuk 180°, jarum menit harus menutup jarak 60° dan melaju 180° lagi. Total sudut yang harus dikejar = 60° + 180° = 240°.\nKecepatan relatif jarum = 6°/menit − 0,5°/menit = 5,5°/menit = 11/2 °/menit.\nWaktu (t) = 240 ÷ (11/2) = 480/11 = 43 7/11 menit."
+  },
+  {
+    "id": "o043",
+    "type": "essay",
+    "topic": "Geometri",
+    "competition": "sample",
+    "grade": "elementary",
+    "text_id": "Heptagon (segi 7) cembung.\na) Rancang sudut kelipatan 10° yang semuanya berbeda.\nb) Buktikan maksimal sudut lancip yang mungkin!",
+    "hint": "Gunakan Exterior Angle Sum Theorem. Total sudut luar poligon cembung selalu 360°.",
+    "answer": "a) 90°, 110°, 120°, 130°, 140°, 150°, 160°\nb) Maksimal 3 sudut lancip.",
+    "solution": "a) Total sudut dalam = (7 − 2) × 180° = 900°. Deret 90°, 110°, 120°, 130°, 140°, 150°, 160° berjumlah 900° dan semuanya kelipatan 10°.\n\nb) Sudut dalam lancip (< 90°) berarti sudut luarnya tumpul (> 90°).\nJika poligon memiliki 4 sudut lancip, maka ia punya 4 sudut luar > 90°. Jumlah keempat sudut luar tersebut lebih dari 4 × 90° = 360°. Ini kontradiksi dengan teorema bahwa total sudut luar poligon cembung adalah tepat 360°. Maka maksimal hanya ada 3 sudut lancip.\n(Tambahan: 3 sudut lancip memang mungkin, misalnya sudut dalam 80°, 80°, 80°, 165°, 165°, 165°, 165° yang berjumlah 900°.)"
   }
 ]
