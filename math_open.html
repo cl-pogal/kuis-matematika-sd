@@ -80,6 +80,17 @@
       gap: 12px;
     }
     .progress-label { font-size: .9rem; color: #555; }
+    .timer-box {
+      background: #e8eaf6;
+      border-radius: 8px;
+      padding: 6px 16px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #1a237e;
+      transition: background .3s, color .3s;
+    }
+    .timer-box.warning { background: #fff3e0; color: #e65100; }
+    .timer-box.danger  { background: #ffebee; color: #c62828; }
 
     .question-id-badge {
       font-size: .72rem;
@@ -393,6 +404,10 @@
         <input type="number" id="cfg-count" value="10" min="1" max="50" />
       </div>
       <div class="config-group">
+        <label>Waktu (menit)</label>
+        <input type="number" id="cfg-time" value="30" min="0" max="180" title="Isi 0 untuk tanpa batas waktu" />
+      </div>
+      <div class="config-group">
         <label>Jenis Soal</label>
         <select id="cfg-type"><option value="all">Semua</option></select>
       </div>
@@ -423,6 +438,7 @@
   <div class="card">
     <div class="top-bar">
       <span class="progress-label" id="progress-label">Soal 1 dari 10</span>
+      <div class="timer-box" id="timer" style="display:none">30:00</div>
       <span class="question-id-badge" id="question-id-badge"></span>
     </div>
     <div class="progress-bar-wrap">
@@ -463,6 +479,9 @@ let SESSION_QUESTIONS = [];
 let states = [];          // per question: { hint, answer, mark: null|'right'|'wrong', work }
 let currentIndex = 0;
 let sessionFinished = false;
+let timerInterval = null;
+let timeLeft = 0;        // seconds
+let totalTime = 0;       // seconds; 0 = no time limit
 
 // Display names for known question types; unknown types are shown as-is.
 const TYPE_LABEL = { sa: 'Isian', essay: 'Uraian' };
@@ -566,8 +585,39 @@ function startQuiz() {
   currentIndex    = 0;
   sessionFinished = false;
 
+  // Time limit in minutes; 0 or empty = no timer.
+  const minutes = Math.min(Math.max(parseInt($('cfg-time').value) || 0, 0), 180);
+  totalTime = minutes * 60;
+  timeLeft  = totalTime;
+
   showScreen('quiz-screen');
   renderQuestion();
+  startTimer();
+}
+
+/* ???????????????????????? TIMER ???????????????????????????????? */
+function formatTime(sec) {
+  return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  const box = $('timer');
+  if (totalTime <= 0) { box.style.display = 'none'; return; }
+  box.style.display = '';
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) finishSession(true);
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const box = $('timer');
+  const pct = timeLeft / totalTime;
+  box.textContent = formatTime(Math.max(timeLeft, 0));
+  box.className = 'timer-box' + (pct <= 0.1 ? ' danger' : pct <= 0.25 ? ' warning' : '');
 }
 
 /* ════════════════════════ RENDER QUESTION ══════════════════════ */
@@ -694,13 +744,14 @@ function nextQuestion() {
 }
 
 /* ════════════════════════ FINISH ═══════════════════════════════ */
-function finishSession() {
+function finishSession(timedOut) {
   if (sessionFinished) return;
   sessionFinished = true;
-  showResultScreen();
+  clearInterval(timerInterval);
+  showResultScreen(timedOut === true);
 }
 
-function showResultScreen() {
+function showResultScreen(timedOut) {
   const total   = SESSION_QUESTIONS.length;
   const right   = states.filter(s => s.mark === 'right').length;
   const wrong   = states.filter(s => s.mark === 'wrong').length;
@@ -715,6 +766,7 @@ function showResultScreen() {
            : right + wrong === 0 ? 'Anda belum menilai jawaban sendiri.'
            : '📚 Terus berlatih, Anda pasti bisa!';
   note += ` (Penilaian mandiri: ${right} benar, ${wrong} salah, ${unrated} belum dinilai.)`;
+  if (timedOut) note = 'Waktu habis. ' + note;
   $('result-note').textContent = note;
 
   renderReview();

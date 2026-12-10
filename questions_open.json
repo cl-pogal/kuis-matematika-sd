@@ -539,5 +539,60 @@
     "hint": "Digit satuan dari bilangan berpangkat memiliki siklus perulangan maksimal 4. Perhatikan pola pangkatnya (5, 9, 13, 17, ...). Jika semua pangkat berbentuk 4k + 1, maka digit satuan setiap bilangan berpangkat tersebut akan sama persis dengan digit satuan basisnya (pangkat 1).",
     "answer": "6",
     "solution": "1. Perhatikan deret pangkatnya: 5, 9, 13, 17, 21, 25, 29, 33. Jika kita kurangi dengan 1, semuanya habis dibagi 4. Artinya, semua pangkat berbentuk 4k + 1:\n• 5 = 4(1) + 1\n• 9 = 4(2) + 1\n• dan seterusnya.\n\n2. Karena digit satuan berulang setiap kelipatan 4, maka untuk setiap suku n^(4k+1), digit satuannya sama dengan n¹ (basis aslinya):\n• 1⁵ ≡ 1 (mod 10)\n• 2⁹ ≡ 2¹ ≡ 2 (mod 10)\n• 3¹³ ≡ 3¹ ≡ 3 (mod 10)\n• 4¹⁷ ≡ 4¹ ≡ 4 (mod 10)\n• 5²¹ ≡ 5¹ ≡ 5 (mod 10)\n• 6²⁵ ≡ 6¹ ≡ 6 (mod 10)\n• 7²⁹ ≡ 7¹ ≡ 7 (mod 10)\n• 8³³ ≡ 8¹ ≡ 8 (mod 10)\n\n3. Jumlahkan semua digit satuannya: 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36.\n\n4. Digit satuan dari 36 adalah 6."
+  },
+  {
+    "id": "o050",
+    "type": "sa",
+    "topic": "Aljabar & Pola",
+    "competition": "KPM",
+    "grade": "6",
+    "text_id": "Tentukan bilangan selanjutnya dari deret: 8, 72, 521, 215, 7912, ...",
+    "hint": "Jangan melihatnya sebagai bilangan utuh. Pecah setiap bilangan menjadi pangkat tiga dari suatu basis, lalu balik urutan digitnya (reverse digits). Perhatikan basis pangkatnya (2, 3, 5, 8, 13), apakah itu barisan bilangan terkenal?",
+    "answer": "1629",
+    "solution": "Deret ini dibentuk dari Barisan Fibonacci yang dipangkatkan tiga, lalu digitnya dibalik:\n1. Basis ke-1: 2 → 2³ = 8 (dibalik tetap 8)\n2. Basis ke-2: 3 → 3³ = 27 (dibalik menjadi 72)\n3. Basis ke-3: 5 → 5³ = 125 (dibalik menjadi 521)\n4. Basis ke-4: 8 → 8³ = 512 (dibalik menjadi 215)\n5. Basis ke-5: 13 → 13³ = 2197 (dibalik menjadi 7912)\n\nBasis selanjutnya dalam pola Fibonacci adalah 8 + 13 = 21.\n21³ = 9261.\nDigitnya dibalik menjadi 1629."
+  },
+  {
+    "id": "o051",
+    "type": "sa",
+    "topic": "Aljabar & Pola",
+    "competition": "KPM",
+    "grade": "6",
+    "text_id": "Diketahui x = √21 dan y = (x − 1/x) / (x + 1/x). Hitunglah nilai dari (y − 1/y) / (y + 1/y)!",
+    "hint": "Sederhanakan persamaan y terlebih dahulu dengan mengalikan pembilang dan penyebut dengan x. Setelah mendapat nilai y yang rapi, substitusikan ke persamaan target dan sederhanakan kembali.",
+    "answer": "−21/221",
+    "solution": "1. Menyederhanakan y:\ny = (x − 1/x) / (x + 1/x) = ((x² − 1)/x) / ((x² + 1)/x) = (x² − 1) / (x² + 1)\nKarena x = √21, maka x² = 21.\ny = (21 − 1) / (21 + 1) = 20/22 = 10/11.\n\n2. Menyelesaikan persamaan target:\n(y − 1/y) / (y + 1/y) = ((y² − 1)/y) / ((y² + 1)/y) = (y² − 1) / (y² + 1)\nSubstitusi y = 10/11, maka y² = 100/121.\n(100/121 − 1) / (100/121 + 1) = ((100 − 121)/121) / ((100 + 121)/121) = −21/221."
+  },
+  {
+    "id": "o052",
+    "type": "sa",
+    "topic": "Aljabar & Pola",
+    "competition": "KPM",
+    "grade": "6",
+    "text_id": "Ada kelompok bilangan genap: (2), (4, 6), (8, 10, 12), (14, 16, 18, 20), (22, 24, 26, 28, 30), ...\nJumlah bilangan pada himpunan ke-25 adalah ....",
+    "hint": "Cari total bilangan genap yang sudah terpakai hingga kelompok ke-24 menggunakan rumus deret. Dari situ, tentukan suku pertama dan suku terakhir pada kelompok ke-25, lalu gunakan rumus jumlah deret aritmatika.",
+    "answer": "15.650",
+    "solution": "1. Jumlah bilangan sebelum kelompok ke-25:\nBanyaknya bilangan hingga kelompok ke-24 adalah 1 + 2 + ... + 24 = (24 × 25)/2 = 300 bilangan.\n\n2. Suku awal dan akhir kelompok ke-25:\nBilangan genap ke-301 adalah suku pertama: U₁ = 2 × 301 = 602.\nKelompok ke-25 berisi 25 bilangan genap. Suku terakhir: U₂₅ = 602 + (25 − 1) × 2 = 602 + 48 = 650.\n\n3. Jumlah kelompok ke-25:\nS₂₅ = (25/2)(602 + 650) = (25/2)(1252) = 25 × 626 = 15.650.\n(Pintasan: rumus jumlah kelompok ke-n adalah n(n² + 1). Untuk n = 25, 25(25² + 1) = 25 × 626 = 15.650.)"
+  },
+  {
+    "id": "o053",
+    "type": "sa",
+    "topic": "Kecepatan, Jarak & Waktu",
+    "competition": "KPM",
+    "grade": "6",
+    "text_id": "Dua lilin sama panjang dinyalakan bersamaan. Lilin pertama habis dalam 180 menit, lilin kedua habis 1 jam lebih cepat. Jika dinyalakan pukul 23.00, pukul berapa panjang salah satu lilin dua kali lilin yang lain?",
+    "hint": "Misalkan panjang awal lilin adalah 1 bagian. Tentukan laju pembakaran per menit untuk masing-masing lilin. Buat persamaan di mana sisa lilin yang lebih lambat terbakar sama dengan dua kali sisa lilin yang lebih cepat.",
+    "answer": "Pukul 00.30",
+    "solution": "1. Waktu habis: Lilin 1 = 180 menit. Lilin 2 = 180 − 60 = 120 menit.\n\n2. Laju bakar: Lilin 1 = 1/180 bagian/menit. Lilin 2 = 1/120 bagian/menit.\n\n3. Persamaan (setelah t menit):\nSisa Lilin 1 = 1 − t/180\nSisa Lilin 2 = 1 − t/120\nKarena Lilin 2 lebih cepat habis, sisanya lebih pendek. Kita ingin: 1 − t/180 = 2(1 − t/120).\n\n4. Penyelesaian:\n1 − t/180 = 2 − t/60\nt/60 − t/180 = 1\n(3t − t)/180 = 1 ⟹ 2t/180 = 1 ⟹ 2t = 180 ⟹ t = 90 menit.\n\n5. Waktu: 90 menit = 1 jam 30 menit. Pukul 23.00 + 1 jam 30 menit = 00.30.\n(Pemeriksaan: sisa Lilin 1 = 1/2, sisa Lilin 2 = 1/4, dan 1/2 = 2 × 1/4.)"
+  },
+  {
+    "id": "o054",
+    "type": "sa",
+    "topic": "Kombinatorika & Logika",
+    "competition": "KPM",
+    "grade": "6",
+    "text_id": "Desa berisi 100 orang (pendusta dan jujur). Dokter bertanya tentang zodiak (Pisces, Leo, Aquarius). Jawaban \"iya\" berturut-turut: 53, 41, 48. Berapa total orang jujur?",
+    "hint": "Gunakan asumsi standar soal olimpiade: 100 orang tersebut hanya memiliki salah satu dari 3 zodiak yang ditanyakan.\n• Orang jujur hanya menjawab \"iya\" 1 kali (pada zodiaknya).\n• Pendusta selalu berbohong, sehingga menjawab \"iya\" 2 kali (pada zodiak yang bukan miliknya).",
+    "answer": "58 orang",
+    "solution": "1. Total jawaban \"iya\": 53 + 41 + 48 = 142.\n\n2. Persamaan:\nMisal T = orang jujur, L = pendusta.\nTotal orang: T + L = 100.\nTotal jawaban \"iya\": 1·T + 2·L = 142.\n\n3. Penyelesaian:\nSubstitusi T = 100 − L:\n(100 − L) + 2L = 142\n100 + L = 142 ⟹ L = 42 (jumlah pendusta).\nT = 100 − 42 = 58.\n\n4. Catatan asumsi: jawaban 58 berlaku jika seluruh penduduk hanya memiliki 1 dari 3 zodiak tersebut, sesuai asumsi pada petunjuk. Jika ada penduduk dengan zodiak lain, jumlah jawaban \"iya\" per orang berubah (misalnya pendusta dengan zodiak lain menjawab \"iya\" 3 kali), sehingga persamaannya berbeda."
   }
 ]
